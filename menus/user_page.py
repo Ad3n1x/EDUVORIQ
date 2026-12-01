@@ -230,16 +230,21 @@ class user_page(User):
             }
     
     def schoolUserLogin(self,user):
-        school_email = input("Enter school email: ")
+        school_email = input("Enter school email: ").strip()
         password = input("Enter school password: ")
-        response = self.loginSchoolUser(user,school_email,password)
-        school = response["school"]
-        school_users = response["school_users"]
-        if response["status"]:
-            print(response["message"])
-            pass
-        print(response["message"])
-        self.schoolUserLogin(user)    
+        response = self.loginSchoolUser(user, school_email, password)
+
+        if not response or not response.get("status"):
+            print("[ERROR]", (response or {}).get("message", "School login failed"))
+            return
+
+        print("[SUCCESS]", response["message"])
+        from menus.ai_page import ai_page
+        assistant = ai_page(
+            school=response.get("school"),
+            role=response.get("active_role")
+        )
+        assistant.menu()    
     
     def user_page(self,user):
         print("""
