@@ -1,0 +1,72 @@
+Date : 2026-11-30 12:51:15
+Directory : c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ
+Total : 39 files,  1062 codes, 2 comments, 166 blanks, all 1230 lines
+
+Languages
++------------------+------------+------------+------------+------------+------------+
+| language         | files      | code       | comment    | blank      | total      |
++------------------+------------+------------+------------+------------+------------+
+| Python           |         35 |      1,062 |          2 |        162 |      1,226 |
+| pip requirements |          1 |          0 |          0 |          1 |          1 |
+| Markdown         |          1 |          0 |          0 |          1 |          1 |
+| MS SQL           |          1 |          0 |          0 |          1 |          1 |
+| Dotenv           |          1 |          0 |          0 |          1 |          1 |
++------------------+------------+------------+------------+------------+------------+
+
+Directories
++-------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                          | files      | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                             |         39 |      1,062 |          2 |        166 |      1,230 |
+| . (Files)                                                                     |          6 |          4 |          0 |          5 |          9 |
+| database                                                                      |          2 |         12 |          0 |          3 |         15 |
+| menus                                                                         |          5 |        428 |          0 |         52 |        480 |
+| modules                                                                       |         25 |        618 |          2 |        105 |        725 |
+| sql                                                                           |          1 |          0 |          0 |          1 |          1 |
++-------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-------------------------------------------------------------------------------+------------------+------------+------------+------------+------------+
+| filename                                                                      | language         | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------+------------------+------------+------------+------------+------------+
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\.env                        | Dotenv           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\README.md                   | Markdown         |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\config.py                   | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\database\__init__.py        | Python           |          1 |          0 |          0 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\database\db.py              | Python           |         11 |          0 |          3 |         14 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\func.py                     | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\main.py                     | Python           |          4 |          0 |          0 |          4 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\__init__.py           | Python           |          1 |          0 |          0 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\admin_page.py         | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\main_page.py          | Python           |         52 |          0 |          3 |         55 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\school_page.py        | Python           |        143 |          0 |         13 |        156 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\user_page.py          | Python           |        232 |          0 |         35 |        267 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\__init__.py         | Python           |          2 |          0 |          0 |          2 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\academics.py        | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\assignment.py       | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\attendance.py       | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\auth.py             | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\class_management.py | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\communication.py    | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\course.py           | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\finance.py          | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\lesson.py           | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\lms.py              | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\parent.py           | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\permission.py       | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\quiz.py             | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\reports.py          | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\resource.py         | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\results.py          | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\role.py             | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\school.py           | Python           |         86 |          0 |         13 |         99 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\staff.py            | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\student.py          | Python           |          7 |          0 |          1 |          8 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\subject.py          | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\teacher.py          | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\timetable.py        | Python           |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\user.py             | Python           |        523 |          2 |         70 |        595 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\requirements.txt            | pip requirements |          0 |          0 |          1 |          1 |
+| c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\sql\schema.sql              | MS SQL           |          0 |          0 |          1 |          1 |
+| Total                                                                         |                  |      1,062 |          2 |        166 |      1,230 |
++-------------------------------------------------------------------------------+------------------+------------+------------+------------+------------+

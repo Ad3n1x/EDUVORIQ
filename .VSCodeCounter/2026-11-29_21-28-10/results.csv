@@ -1,0 +1,41 @@
+"filename", "language", "Python", "MS SQL", "pip requirements", "Markdown", "Dotenv", "comment", "blank", "total"
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\.env", "Dotenv", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\README.md", "Markdown", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\config.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\database\__init__.py", "Python", 1, 0, 0, 0, 0, 0, 0, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\database\db.py", "Python", 11, 0, 0, 0, 0, 0, 3, 14
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\func.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\main.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\__init__.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\main_page.py", "Python", 52, 0, 0, 0, 0, 0, 3, 55
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\option_page.py", "Python", 9, 0, 0, 0, 0, 0, 1, 10
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\school_page.py", "Python", 169, 0, 0, 0, 0, 0, 15, 184
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\menus\user_page.py", "Python", 175, 0, 0, 0, 0, 0, 18, 193
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\__init__.py", "Python", 2, 0, 0, 0, 0, 0, 0, 2
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\academics.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\assignment.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\attendance.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\auth.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\class_management.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\communication.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\course.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\finance.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\lesson.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\lms.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\parent.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\permission.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\quiz.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\reports.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\resource.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\results.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\role.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\school.py", "Python", 86, 0, 0, 0, 0, 0, 13, 99
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\staff.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\student.py", "Python", 7, 0, 0, 0, 0, 0, 1, 8
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\subject.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\teacher.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\timetable.py", "Python", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\modules\user.py", "Python", 348, 0, 0, 0, 0, 0, 18, 366
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\requirements.txt", "pip requirements", 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\adeni\OneDrive\Documents\python\EDUVORIQ\sql\schema.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 1, 1
+"Total", "-", 860, 0, 0, 0, 0, 0, 101, 961
