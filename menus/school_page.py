@@ -1,13 +1,6 @@
 from modules import User
-from database import connect
-
-conn = connect()
 
 class school_page(User):
-    def __init__(self):
-        self.conn = conn
-        self.mycursor = self.conn.cursor(dictionary=True)
-
     def Schoolregister(self, user):
         print("Register School")
         school_name = input("Enter School Name: ")
@@ -15,6 +8,7 @@ class school_page(User):
         school_phone = input("Enter School Phone: ")
         school_address = input("Enter School Address: ")
         password = input("Enter User Password: ")
+        status = "active"
 
         password_valid = self.password_validation(password)
         if not password_valid:
@@ -24,7 +18,10 @@ class school_page(User):
             }
 
         result = self.registerSchool(
-            school_name, school_email, school_phone, school_address
+            school_name,
+            password,
+            school_email, school_phone, school_address,
+            status
         )
 
         if not result["status"]:
@@ -61,15 +58,15 @@ class school_page(User):
 
         elif option == "2":
             value = input("Enter new school email: ").strip()
-            response = self.updateSchool(school_email=value)
+            response = self.updateSchool(email=value)
 
         elif option == "3":
             value = input("Enter new school phone: ").strip()
-            response = self.updateSchool(school_phone=value)
+            response = self.updateSchool(phone=value)
 
         elif option == "4":
             value = input("Enter new school address: ").strip()
-            response = self.updateSchool(school_address=value)
+            response = self.updateSchool(address=value)
 
         elif option == "8":
             school_name = input("Enter new school name: ").strip()
@@ -83,9 +80,9 @@ class school_page(User):
 
             response = self.updateSchool(
                 school_name=school_name,
-                school_email=school_email,
-                school_phone=school_phone,
-                school_address=school_address
+                email=school_email,
+                phone=school_phone,
+                address=school_address
             )
 
         elif option == "0":
