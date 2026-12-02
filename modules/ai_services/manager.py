@@ -37,7 +37,6 @@ class AIManager:
         return bool(self.school_settings.get(service, True))
 
     # Check provider availability from the database
-
     def provider_available(self, provider: str) -> bool:
 
         service_code = provider.strip().upper()
@@ -105,7 +104,6 @@ class AIManager:
 
         # Automatic provider selection
         if provider == "auto":
-
             selected_providers = [
                 item for item in ("groq", "gemini")
                 if item in available
@@ -113,7 +111,6 @@ class AIManager:
 
         # Explicit provider selection
         elif provider in ("groq", "gemini"):
-
             if provider not in available:
                 return {
                     "status": False,
@@ -133,7 +130,6 @@ class AIManager:
         errors = []
 
         for selected in selected_providers:
-
             try:
                 result = chatbot_response(
                     message,
@@ -195,7 +191,10 @@ class AIManager:
         return get_supported_languages()
 
     # Speech recognition
-    def record(self, duration=5, output_file="recording.wav"):
+    # duration=None activates the speech module's internal
+    # voice-activity and five-second silence detection.
+    # Pass a positive duration for fixed-length recording.
+    def record(self, duration=None, output_file="recording.wav"):
 
         if not self.is_enabled("speech_to_text"):
             return {
@@ -221,7 +220,7 @@ class AIManager:
             language=language
         )
 
-    def record_and_transcribe(self, duration=5, language=None):
+    def record_and_transcribe(self, duration=None, language=None):
 
         recording = self.record(duration=duration)
 
