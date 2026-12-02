@@ -153,18 +153,18 @@ class ai_page:
     def menu(self):
         while True:
             print(f"""
-========== EDUVORIQ AI SERVICES ==========
-School: {self.school_name}
-Role: {self.role}
-------------------------------------------
-1. AI Chatbot
-2. Translate Text
-3. Speech to Text
-4. Text to Speech
-5. Save Speech to WAV
-0. Back
-==========================================
-""")
+            ========== EDUVORIQ AI SERVICES ==========
+            School: {self.school_name}
+            Role: {self.role}
+            ------------------------------------------
+            1. AI Chatbot
+            2. Translate Text
+            3. Speech to Text
+            4. Text to Speech
+            5. Save Speech to WAV
+            0. Back
+            ==========================================
+            """)
 
             choice = input("Select an option: ").strip()
 
