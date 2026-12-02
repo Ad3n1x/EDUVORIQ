@@ -1,10 +1,8 @@
-from database.db import connect
 
-conn = connect()
+from database.db import connect
 
 class AIServices:
 
-    # Register or update an AI service
     def register_service(
         self,
         service_code,
@@ -16,17 +14,14 @@ class AIServices:
         cursor = conn.cursor()
 
         try:
-            query = """
+            cursor.execute("""
                 INSERT INTO ai_services
                 (service_code, service_name, description, is_available)
                 VALUES (%s, %s, %s, %s)
                 ON DUPLICATE KEY UPDATE
                     service_name = VALUES(service_name),
-                    description = VALUES(description),
-                    is_available = VALUES(is_available)
-            """
-
-            cursor.execute(query, (
+                    description = VALUES(description)
+            """, (
                 service_code,
                 service_name,
                 description,
@@ -94,7 +89,7 @@ class AIServices:
                 UPDATE ai_services
                 SET is_available = %s
                 WHERE service_code = %s
-            """, (int(available), service_code))
+            """, (int(bool(available)), service_code))
 
             return cursor.rowcount > 0
 
@@ -125,7 +120,7 @@ class AIServices:
         finally:
             cursor.close()
 
-    # Register default AI services
+    # Register default services without resetting availability
     def initialize_services(self):
 
         services = [
@@ -143,7 +138,15 @@ class AIServices:
             )
         ]
 
-        for service in services:
-            self.register_service(*service)
+        success = True
 
-    print("AI services initialized successfully.")
+        for service in services:
+            if not self.register_service(*service):
+                success = False
+
+        if success:
+            print("AI services initialized successfully.")
+
+        return success
+
+ai_services = AIServices()
