@@ -1,0 +1,5 @@
+# Speech-to-text dependencies
+numpy
+sounddevice
+scipy
+openai-whisper
