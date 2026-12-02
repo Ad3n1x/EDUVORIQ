@@ -172,9 +172,6 @@ class ai_page:
                     if not speech_result.get("status"):
                         print("[VOICE ERROR]", speech_result.get("message"))
 
-                if response_mode in ("voice", "both"):
-                    self.speak_response(answer)
-
                 self.history.extend([
                     {"role": "user", "content": message},
                     {"role": "assistant", "content": answer}
