@@ -121,6 +121,13 @@ def record_audio(duration=None, output_file="recording.wav", sample_rate=DEFAULT
     np, sd, resample_poly, dependency_error = _audio_dependencies()
     if dependency_error:
         return {"status": False, "message": dependency_error}
+
+    # The dependency loader returns None values only on failure. The guard
+    # above handles that case; these assertions narrow the types for Pylance.
+    assert np is not None
+    assert sd is not None
+    assert resample_poly is not None
+
     device_id, capture_rate, device_error = _input_configuration(sd, sample_rate)
     if device_error:
         return {"status": False, "message": device_error}
@@ -250,8 +257,9 @@ def transcribe_audio(audio_file, language=None, model_size="tiny"):
 
     try:
         model = load_model(model_size)
-        result = model.transcribe(audio_file, language=language or None, fp16=False)
-        transcript = (result.get("text") or "").strip()
+        result = model.transcribe(os.fspath(audio_file), language=language or None, fp16=False)
+        transcript_value = result.get("text")
+        transcript = transcript_value.strip() if isinstance(transcript_value, str) else ""
         if not transcript:
             return {"status": False, "message": "Whisper could not recognise speech in this recording."}
         return {"status": True, "message": "Transcription successful.", "text": transcript, "language": result.get("language"), "provider": "local-whisper"}
