@@ -1,8 +1,13 @@
 from database import connect
-conn = connect()
-class Student():
+
+
+class Student:
     def __init__(self):
-        self.conn = conn
-        self.mycursor = self.conn.mycursor(dictionary = True)
-    def registerStudent(self,school_name,first_name,)    
-        
+        self.conn = connect()
+        self.mycursor = self.conn.cursor(dictionary=True)
+
+    def registerStudent(self, school_name, first_name):
+        """Student registration logic is not implemented yet."""
+        raise NotImplementedError(
+            "registerStudent() needs the student table fields and registration flow."
+        )
