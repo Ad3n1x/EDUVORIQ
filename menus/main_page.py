@@ -144,26 +144,47 @@ class main_menu(User):
         user_page().user_page(response["user"])
 
     def main_menu(self):
-        # Ask once before the first menu is displayed.
+        # Select the language before displaying the menu.
         menu_language = self._choose_menu_language()
         translated_menu = None
+        translated_sections = None
 
         if menu_language:
             from modules.ai_services.manager import AIManager
-            translated_menu = self._translated_menu(AIManager(), menu_language)
+            ai = AIManager()
+            translated_menu = self._translated_menu(ai, menu_language)
+            translated_sections = (
+                self._translate_text(ai, "GET STARTED", menu_language),
+                self._translate_text(ai, "MORE INFORMATION", menu_language),
+            )
 
         while True:
             if translated_menu:
                 title, subtitle, items, prompt = translated_menu
-                print("\n" + "=" * 54)
-                print(title.center(54))
-                print(subtitle.center(54))
-                print("=" * 54)
-                for key, label, hint in items:
-                    print(f"  {key}. {label}")
-                    if hint:
-                        print(f"     {hint}")
-                print("=" * 54)
+                get_started, more_information = translated_sections
+                item_text = {key: (label, hint) for key, label, hint in items}
+                print(
+                    f"""
+            ==================================================
+                         {title}
+                 {subtitle}
+            ==================================================
+
+              {get_started}
+              1. {item_text["1"][0]}
+                 {item_text["1"][1]}
+
+              2. {item_text["2"][0]}
+                 {item_text["2"][1]}
+
+              {more_information}
+              3. {item_text["3"][0]}
+              4. {item_text["4"][0]}
+
+              0. {item_text["0"][0]}
+            ==================================================
+                    """
+                )
                 option = input(prompt + " ").strip().lower()
             else:
                 print(
@@ -202,7 +223,7 @@ class main_menu(User):
                 if menu_language:
                     from modules.ai_services.manager import AIManager
                     about = self._translate_text(AIManager(), about, menu_language)
-                print("\n" + about)
+                print("\\n" + about)
             elif option == "4":
                 self._show_help()
             elif option == "0":
@@ -213,7 +234,10 @@ class main_menu(User):
                 print(goodbye)
                 break
             else:
-                error = "That option is not recognised. Please choose one of the displayed commands."
+                error = (
+                    "That option is not recognised. Please choose one of the "
+                    "displayed commands."
+                )
                 if menu_language:
                     from modules.ai_services.manager import AIManager
                     error = self._translate_text(AIManager(), error, menu_language)
