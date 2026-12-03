@@ -182,63 +182,148 @@ class User(School):
     def assignUserToSchool(self, user_name, school_email):
         try:
             query = "SELECT * FROM schools WHERE email = %s"
-            values = (school_email,)
-            self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
-            query = "SELECT * from users where username = %s"
-            values = (user_name,)
-            user = self.mycursor.fetchone()
-            if not school:
+            self.mycursor.execute(query, (school_email,))
+            school = cast(dict[str, Any] | None, self.mycursor.fetchone())
+
+            if school is None:
                 return {
-                    "status" : False,
-                    "message" : "School not found"
+                    "status": False,
+                    "message": "School not found"
                 }
-            if not user:
+
+            query = "SELECT * FROM users WHERE username = %s"
+            self.mycursor.execute(query, (user_name,))
+            user = cast(dict[str, Any] | None, self.mycursor.fetchone())
+
+            if user is None:
                 return {
-                    "status" : False,
-                    "message" : "User not found"
+                    "status": False,
+                    "message": "User not found"
                 }
-            query = "INSERT INTO school_users (user_id, school_id) VALUES (%s, %s)"
-            values = (user["id"], school["id"])
-            self.mycursor.execute(query,values)
+
+            raw_user_id = user.get("user_id")
+            raw_school_id = school.get("school_id")
+            if raw_user_id is None or raw_school_id is None:
+                return {
+                    "status": False,
+                    "message": "User or school record is missing its ID"
+                }
+
+            user_id = int(raw_user_id)
+            school_id = int(raw_school_id)
+
+            query = """
+                INSERT INTO school_users (user_id, school_id)
+                VALUES (%s, %s)
+            """
+            self.mycursor.execute(query, (user_id, school_id))
+            self.conn.commit()
             return {
-                "status" : True,
-                "message" : "User registered to school successfully"
+                "status": True,
+                "message": "User registered to school successfully"
+            }
+        except (TypeError, ValueError) as e:
+            self.conn.rollback()
+            return {
+                "status": False,
+                "message": f"Invalid user or school ID: {e}"
             }
         except Exception as e:
+            self.conn.rollback()
             return {
-                "status" : False,
-                "message" : str(e)
+                "status": False,
+                "message": str(e)
             }
-    def assignUserToRole(self,school_name,school_id,school_user_id,role_name,):
+
+    def assignUserToRole(self, school_name, school_id, school_user_id, role_name):
         try:
             query = "SELECT * FROM schools WHERE school_name = %s"
-            values = (school_name,)
-            self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
-            school_id = school["id"]
-            query = "SELECT * FROM school_users WHERE school_id = %s"
-            values = (school_id,)
-            self.mycursor.execute(query,values)
-            school_user = self.mycursor.fetchone()
+            self.mycursor.execute(query, (school_name,))
+            school = cast(dict[str, Any] | None, self.mycursor.fetchone())
+
+            if school is None:
+                return {
+                    "status": False,
+                    "message": "School not found"
+                }
+
+            raw_school_id = school.get("school_id")
+            if raw_school_id is None:
+                return {
+                    "status": False,
+                    "message": "School record is missing its ID"
+                }
+            resolved_school_id = int(raw_school_id)
+
+            raw_school_user_id = school_user_id
+            if raw_school_user_id is None:
+                return {
+                    "status": False,
+                    "message": "School user ID is required"
+                }
+            resolved_school_user_id = int(raw_school_user_id)
+
+            query = """
+                SELECT school_user_id
+                FROM school_users
+                WHERE school_id = %s AND school_user_id = %s
+            """
+            self.mycursor.execute(
+                query,
+                (resolved_school_id, resolved_school_user_id)
+            )
+            school_user = cast(dict[str, Any] | None, self.mycursor.fetchone())
+
+            if school_user is None:
+                return {
+                    "status": False,
+                    "message": "User is not registered with this school"
+                }
+
             query = "SELECT * FROM roles WHERE role_name = %s"
-            values = (role_name,)
-            self.mycursor.execute(query,values)
-            role = self.mycursor.fetchone()
-            school_user_id = school_user["id"]
-            query = "INSERT INTO user_roles (school_id, school_user_id, role_id) VALUES (%s, %s, %s)"
-            values = (school_id,school_user_id,role["id"])
-            self.mycursor.execute(query,values)
+            self.mycursor.execute(query, (role_name,))
+            role = cast(dict[str, Any] | None, self.mycursor.fetchone())
+
+            if role is None:
+                return {
+                    "status": False,
+                    "message": "Role not found"
+                }
+
+            raw_role_id = role.get("role_id")
+            if raw_role_id is None:
+                return {
+                    "status": False,
+                    "message": "Role record is missing its ID"
+                }
+            role_id = int(raw_role_id)
+
+            query = """
+                INSERT INTO user_roles (school_id, school_user_id, role_id)
+                VALUES (%s, %s, %s)
+            """
+            self.mycursor.execute(
+                query,
+                (resolved_school_id, resolved_school_user_id, role_id)
+            )
+            self.conn.commit()
             return {
-                "status" : True,
-                "message" : "User assigned to role successfully"
+                "status": True,
+                "message": "User assigned to role successfully"
+            }
+        except (TypeError, ValueError) as e:
+            self.conn.rollback()
+            return {
+                "status": False,
+                "message": f"Invalid school, user, or role ID: {e}"
             }
         except Exception as e:
+            self.conn.rollback()
             return {
-                "status" : False,
-                "message" : str(e)
+                "status": False,
+                "message": str(e)
             }
-    
+
     def removeUserFromSchool(self, user_id, school_email):
         try:
             query = "SELECT * FROM schools WHERE email = %s"
