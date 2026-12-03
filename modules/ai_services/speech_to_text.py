@@ -240,6 +240,7 @@ def transcribe_audio(audio_file, language=None, model_size="tiny"):
     if os.path.getsize(audio_file) > MAX_TRANSCRIPTION_BYTES:
         return {"status": False, "message": "Audio file exceeds the 25 MB transcription limit."}
 
+    _load_environment()
     groq_error = None
     if os.getenv("GROQ_API_KEY"):
         try:
