@@ -2,6 +2,7 @@ from database import connect
 import re
 from .school import School
 import bcrypt
+from typing import Any, cast
 conn = connect()
 class User(School):
     def __init__(self):
@@ -43,7 +44,7 @@ class User(School):
                     "status" : False,
                     "message" : "Invalid password format"
                 }
-            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode("utf-8")
             query = """
             INSERT INTO users
             (username, first_name, last_name, middle_name, email, phone, password_hash, status)
@@ -65,9 +66,20 @@ class User(School):
             query = "SELECT * FROM users WHERE email = %s"
             values = (email,)
             self.mycursor.execute(query,values)
-            user = self.mycursor.fetchone()
+            user = cast(dict[str, Any] | None, self.mycursor.fetchone())
             if user:
-                if bcrypt.checkpw(password.encode(),user["password_hash"].encode()):
+                stored_hash = user.get("password_hash")
+                if isinstance(stored_hash, bytes):
+                    stored_hash_bytes = stored_hash
+                elif isinstance(stored_hash, str):
+                    stored_hash_bytes = stored_hash.encode("utf-8")
+                else:
+                    return {
+                        "status": False,
+                        "message": "Stored password hash is missing or has an unsupported type"
+                    }
+
+                if bcrypt.checkpw(password.encode("utf-8"), stored_hash_bytes):
                     return {
                         "status" : True,
                         "message" : "Login successful",
