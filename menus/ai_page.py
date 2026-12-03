@@ -191,12 +191,16 @@ class ai_page:
 
         languages = self.ai.supported_languages()
 
-        if not isinstance(languages, dict) or not languages:
-            print("No translation language packages are installed.")
+        if not isinstance(languages, dict):
+            print("Language retrieval failed: invalid response from translator.")
             return
 
-        if "error" in languages:
-            print("Language retrieval failed:", languages["error"])
+        if languages.get("status") is False:
+            print("Language retrieval failed:", languages.get("message", "Unknown error"))
+            return
+
+        if not languages:
+            print("No translation languages are available.")
             return
 
         for code, name in sorted(languages.items()):
