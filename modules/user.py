@@ -102,35 +102,55 @@ class User(School):
                 "status" : False,
                 "message" : str(e)
             }
-    def updateUser(self,user,first_name = None,last_name = None,middle_name = None,email = None,phone = None,password = None,status = None):
+    def updateUser(
+        self, user, username=None, first_name=None, last_name=None,
+        middle_name=None, email=None, phone=None, password=None, status=None
+    ):
+        """Update only the supplied user fields."""
         try:
-            user_id = user["user_id"]
-            email_valid = self.email_validation(email)
-            if not email_valid:
-                return {
-                    "status" : False,
-                    "message" : "Invalid email format"
-                }
-            password_valid = self.password_validation(password)
-            if not password_valid:
-                return {
-                    "status" : False,
-                    "message" : "Invalid password format"
-                }
-            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
-            query = "UPDATE users SET first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
-            values = (first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
-            self.mycursor.execute(query,values)
-            return {
-                "status" : True,
-                "message": "User updated successfully"
-            }
+            user_id = user.get("user_id")
+            if not user_id:
+                return {"status": False, "message": "User ID is missing"}
+
+            updates = []
+            values = []
+
+            for column, value in (
+                ("username", username),
+                ("first_name", first_name),
+                ("last_name", last_name),
+                ("middle_name", middle_name),
+                ("email", email),
+                ("phone", phone),
+                ("status", status),
+            ):
+                if value is not None:
+                    if isinstance(value, str) and not value.strip():
+                        return {"status": False, "message": f"{column.replace('_', ' ').title()} cannot be blank"}
+                    if column == "email" and not self.email_validation(value):
+                        return {"status": False, "message": "Invalid email format"}
+                    updates.append(f"{column} = %s")
+                    values.append(value.strip() if isinstance(value, str) else value)
+
+            if password is not None:
+                if not self.password_validation(password):
+                    return {"status": False, "message": "Invalid password format"}
+                password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+                updates.append("password_hash = %s")
+                values.append(password_hash)
+
+            if not updates:
+                return {"status": False, "message": "No changes were provided"}
+
+            query = f"UPDATE users SET {', '.join(updates)} WHERE user_id = %s"
+            values.append(user_id)
+            self.mycursor.execute(query, tuple(values))
+            self.conn.commit()
+            return {"status": True, "message": "User updated successfully"}
         except Exception as e:
-            return {
-                "status": False,
-                "message" : str(e)
-            }
-            
+            self.conn.rollback()
+            return {"status": False, "message": str(e)}
+
     def deleteUser(self,user):
         try:
             user_id = user["user_id"]
