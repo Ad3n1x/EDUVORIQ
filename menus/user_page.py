@@ -248,6 +248,7 @@ class user_page(User):
               3.School Management
               4.Update User Information
               5.Delete User Account
+              6.AI Services
               0.Logout
               """)
         option = input("Enter option: ")
@@ -263,6 +264,11 @@ class user_page(User):
             self.userUpdate(user)
         elif option == "5":
             self.userDelete(user)
+        elif option == "6":
+            from menus.ai_page import ai_page
+            ai_menu = ai_page(role="user")
+            ai_menu.menu()
+            self.user_page(user)
         elif option == "0":
             from menus.main_page import main_menu
             main = main_menu()
