@@ -1,5 +1,14 @@
-# Speech-to-text dependencies
+# Speech-to-text (microphone capture and local Whisper fallback)
 numpy
 sounddevice
 scipy
 openai-whisper
+
+# Translation (offline Argos models; language pairs download on first use)
+argostranslate
+
+# Groq-hosted speech transcription (uses GROQ_API_KEY when configured)
+groq
+
+# Existing project integrations
+python-dotenv
