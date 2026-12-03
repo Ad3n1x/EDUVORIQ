@@ -218,6 +218,7 @@ class main_menu(User):
                 selected_language = self._menu_ai_assistance()
                 if selected_language:
                     menu_language = selected_language
+                    translated_menu = None
             elif option == "0":
                 print("Thank you for using Eduvoriq. Goodbye.")
                 break
