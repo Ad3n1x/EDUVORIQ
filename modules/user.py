@@ -290,7 +290,7 @@ class User(School):
                     "message": "Role not found"
                 }
 
-            raw_role_id = role.get("role_id")
+            raw_role_id = role.get("id")
             if raw_role_id is None:
                 return {
                     "status": False,
