@@ -348,7 +348,7 @@ class User(School):
                     "message" : "School not found"
                 }
             query = "DELETE FROM school_users WHERE user_id = %s AND school_id = %s"
-            values = (user_id, school["id"])
+            values = (user_id, school["school_id"])
             self._execute(query,values)
             return {
                 "status" : True,
@@ -380,9 +380,15 @@ class User(School):
             values = (role_code,)
             self._execute(query,values)
             role = self._fetchone()
-            school_id = school["id"]
+            if role is None:
+                return {
+                    "status": False,
+                    "message": "Role not found"
+                }
+            school_id = int(school["school_id"])
+            role_id = int(role["id"])
             query = "DELETE FROM user_roles WHERE school_id = %s AND school_user_id = %s AND role_id = %s"
-            values = (school_id, school_user_id, role["id"])
+            values = (school_id, int(school_user_id), role_id)
             self._execute(query,values)
             return {
                 "status" : True,
@@ -431,8 +437,11 @@ class User(School):
             values = (school_id,f"ADM/{year}/%")
             self._execute(query,values)
             result = self._fetchone()
+            if result is None:
+                raise RuntimeError("Could not generate the next admission number")
 
-            admission_number = f"ADM/{year}/{result['total'] + 1:04d}"
+            total_students = int(result.get("total") or 0)
+            admission_number = f"ADM/{year}/{total_students + 1:04d}"
 
             password_hash = bcrypt.hashpw(
                 Password.encode(),
@@ -616,7 +625,12 @@ class User(School):
             values = (school_email,)
             self._execute(query,values)
             school = self._fetchone()
-            school_id = school["school_id"]
+            if school is None:
+                return {
+                    "status": False,
+                    "message": "School not found"
+                }
+            school_id = int(school["school_id"])
             query = "INSERT INTO school_users values(%s,%s,%s)"
             values = (school_id,user_id,Password)
             self._execute(query,values)
@@ -624,6 +638,8 @@ class User(School):
             value = (user_id,school_id)
             self._execute(query,value)
             school_user = self._fetchone()
+            if school_user is None:
+                raise RuntimeError("School user record could not be created")
             school_user_id = school_user["school_user_id"]
             role_id = "1"
             query = "INSERT INTO user_roles values (%s,%s,%s,)"
@@ -705,6 +721,8 @@ class User(School):
                 values = (user_id,school_id)
                 self._execute(query,values)
                 school_user = self._fetchone()
+                if school_user is None:
+                    raise RuntimeError("School user record could not be found after registration")
 
                 school_user_id = school_user["school_user_id"]
 
