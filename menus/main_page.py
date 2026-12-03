@@ -155,7 +155,7 @@ class main_menu(User):
         while True:
             if translated_menu:
                 title, subtitle, items, prompt = translated_menu
-                print("\\n" + "=" * 54)
+                print("\n" + "=" * 54)
                 print(title.center(54))
                 print(subtitle.center(54))
                 print("=" * 54)
@@ -202,7 +202,7 @@ class main_menu(User):
                 if menu_language:
                     from modules.ai_services.manager import AIManager
                     about = self._translate_text(AIManager(), about, menu_language)
-                print("\\n" + about)
+                print("\n" + about)
             elif option == "4":
                 self._show_help()
             elif option == "0":
