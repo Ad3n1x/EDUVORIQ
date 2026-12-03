@@ -39,6 +39,7 @@ class main_menu(User):
             2. Login
             3. About System
             4. Help
+            5. AI Services
             0. Exit
             ========================================
           """)
@@ -49,6 +50,14 @@ class main_menu(User):
             self.LoginUser()
         elif option == "3":
             print("About System")
+            self.main_menu()
+        elif option == "4":
+            print("Help")
+            self.main_menu()
+        elif option == "5":
+            from menus.ai_page import ai_page
+            ai_page(role="general").menu()
+            self.main_menu()
         elif option == "0":
             print("Exiting...")
             exit()
