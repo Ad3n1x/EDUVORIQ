@@ -31,7 +31,8 @@ class main_menu(User):
             ai, "Your school management and learning system", target
         )
         prompt = self._translate_text(ai, "What would you like to do?", target)
-        return title, subtitle, translated, prompt
+        accessibility = self._translate_text(ai, "Language and read-aloud options", target)
+        return title, subtitle, translated, prompt, accessibility
 
     def _choose_menu_language(self):
         from modules.ai_services.manager import AIManager
@@ -155,11 +156,12 @@ class main_menu(User):
 
     def main_menu(self):
         menu_language = None
+        translated_menu = None
         while True:
             if menu_language:
                 from modules.ai_services.manager import AIManager
                 ai = AIManager()
-                title, subtitle, items, prompt = self._translated_menu(ai, menu_language)
+                if translated_menu is None:\n                    translated_menu = self._translated_menu(ai, menu_language)\n                title, subtitle, items, prompt, accessibility = translated_menu
                 print("\n" + "=" * 54)
                 print(title.center(54))
                 print(subtitle.center(54))
@@ -168,7 +170,7 @@ class main_menu(User):
                     print(f"  {key}. {label}")
                     if hint:
                         print(f"     {hint}")
-                print("  A. " + self._translate_text(ai, "Language and read-aloud options", menu_language))
+                print("  A. " + accessibility)
                 print("=" * 54)
                 option = input(prompt + " ").strip().lower()
             else:
