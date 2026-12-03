@@ -23,6 +23,8 @@ def _language_catalog():
     package, translate, error = _argos_modules()
     if error:
         return [], error
+    if package is None or translate is None:
+        return [], "Argos Translate modules could not be loaded."
 
     try:
         installed = translate.get_installed_languages()
@@ -54,6 +56,8 @@ def _install_translation(source_code, target_code):
     package, translate, error = _argos_modules()
     if error:
         raise RuntimeError(error)
+    if package is None or translate is None:
+        raise RuntimeError("Argos Translate modules could not be loaded.")
 
     installed = translate.get_installed_languages()
     source = next((lang for lang in installed if lang.code == source_code), None)
