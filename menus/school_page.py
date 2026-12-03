@@ -119,6 +119,7 @@ class school_page(User):
         2. Update School Information
         3. Delete School Information
         4. About System
+        5. AI Services (Translator & Speech-to-Text)
         0. Exit
         ========================================
         """)
@@ -136,6 +137,12 @@ class school_page(User):
 
         elif option == "4":
             print("About System")
+
+        elif option == "5":
+            from menus.ai_page import ai_page
+            ai_menu = ai_page(role="school_admin")
+            ai_menu.menu()
+            self.school_menu(user)
 
         elif option == "0":
             from menus.user_page import user_page
