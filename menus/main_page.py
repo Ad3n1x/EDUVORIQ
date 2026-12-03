@@ -159,7 +159,7 @@ class main_menu(User):
             )
 
         while True:
-            if translated_menu:
+            if translated_menu is not None and translated_sections is not None:
                 title, subtitle, items, prompt = translated_menu
                 get_started, more_information = translated_sections
                 item_text = {key: (label, hint) for key, label, hint in items}
