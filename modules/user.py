@@ -11,7 +11,10 @@ class User(School):
     
     def _execute(self, query: str, params: tuple[Any, ...] | None = None) -> None:
         """Execute SQL with parameters typed for Pylance and MySQL Connector."""
-        self.mycursor.execute(query, params)
+        if params is None:
+            self.mycursor.execute(query)
+        else:
+            self.mycursor.execute(query, params)
 
     def _fetchone(self) -> dict[str, Any] | None:
         """Return one dictionary row from the configured dictionary cursor."""
