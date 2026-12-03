@@ -171,17 +171,17 @@ class main_menu(User):
             ==================================================
 
               {get_started}
-              1. {item_text["1"][0]}
-                 {item_text["1"][1]}
+              1. {item_text['1'][0]}
+                 {item_text['1'][1]}
 
-              2. {item_text["2"][0]}
-                 {item_text["2"][1]}
+              2. {item_text['2'][0]}
+                 {item_text['2'][1]}
 
               {more_information}
-              3. {item_text["3"][0]}
-              4. {item_text["4"][0]}
+              3. {item_text['3'][0]}
+              4. {item_text['4'][0]}
 
-              0. {item_text["0"][0]}
+              0. {item_text['0'][0]}
             ==================================================
                     """
                 )
@@ -223,7 +223,7 @@ class main_menu(User):
                 if menu_language:
                     from modules.ai_services.manager import AIManager
                     about = self._translate_text(AIManager(), about, menu_language)
-                print("\\n" + about)
+                print("\n" + about)
             elif option == "4":
                 self._show_help()
             elif option == "0":
