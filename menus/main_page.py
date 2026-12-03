@@ -161,7 +161,9 @@ class main_menu(User):
             if menu_language:
                 from modules.ai_services.manager import AIManager
                 ai = AIManager()
-                if translated_menu is None:\n                    translated_menu = self._translated_menu(ai, menu_language)\n                title, subtitle, items, prompt, accessibility = translated_menu
+                if translated_menu is None:
+                    translated_menu = self._translated_menu(ai, menu_language)
+                title, subtitle, items, prompt, accessibility = translated_menu
                 print("\n" + "=" * 54)
                 print(title.center(54))
                 print(subtitle.center(54))
