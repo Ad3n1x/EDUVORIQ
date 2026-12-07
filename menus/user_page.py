@@ -38,7 +38,7 @@ class user_page(User):
             self.userUpdate(user)
         elif option == "2":
             value = input("Enter new first name: ").strip()
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 first_name=value
             )
@@ -50,7 +50,7 @@ class user_page(User):
         elif option == "3":
             value = input("Enter new last name: ").strip()
 
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 last_name=value
             )
@@ -62,7 +62,7 @@ class user_page(User):
         elif option == "4":
             value = input("Enter new middle name: ").strip()
 
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 middle_name=value
             )
@@ -74,7 +74,7 @@ class user_page(User):
         elif option == "5":
             value = input("Enter new email: ").strip()
 
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 email=value
             )
@@ -86,7 +86,7 @@ class user_page(User):
         elif option == "6":
             value = input("Enter new phone: ").strip()
 
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 phone=value
             )
@@ -98,7 +98,7 @@ class user_page(User):
         elif option == "7":
             value = input("Enter new password: ").strip()
 
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 password=value
             )
@@ -119,7 +119,7 @@ class user_page(User):
                 print("[ERROR] Required fields cannot be blank.")
                 return
 
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 username=username,
                 first_name=first_name,
