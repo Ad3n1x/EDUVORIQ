@@ -74,7 +74,7 @@ class User(School):
             query = "SELECT * FROM users WHERE email = %s"
             values = (email,)
             self.mycursor.execute(query,values)
-            user = self.mycursor.fetchone()
+            user = self._fetchone()
             if user:
                 stored_hash = user["password_hash"]
                 if isinstance(stored_hash, str):
@@ -141,7 +141,7 @@ class User(School):
                 }
             password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
             query = "UPDATE users SET first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
-            values = (first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
+            values = (first_name,last_name,middle_name,email,phone,password_hash,status,user_id)
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
@@ -174,10 +174,10 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             query = "SELECT * from users where username = %s"
             values = (user_name,)
-            user = self.mycursor.fetchone()
+            user = self._fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -205,16 +205,16 @@ class User(School):
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             school_id = school["id"]
             query = "SELECT * FROM school_users WHERE school_id = %s"
             values = (school_id,)
             self.mycursor.execute(query,values)
-            school_user = self.mycursor.fetchone()
+            school_user = self._fetchone()
             query = "SELECT * FROM roles WHERE role_name = %s"
             values = (role_name,)
             self.mycursor.execute(query,values)
-            role = self.mycursor.fetchone()
+            role = self._fetchone()
             school_user_id = school_user["id"]
             query = "INSERT INTO user_roles (school_id, school_user_id, role_id) VALUES (%s, %s, %s)"
             values = (school_id,school_user_id,role["id"])
@@ -234,7 +234,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -258,7 +258,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -272,7 +272,7 @@ class User(School):
                 }
             values = (role_code,)
             self.mycursor.execute(query,values)
-            role = self.mycursor.fetchone()
+            role = self._fetchone()
             school_id = school["id"]
             query = "DELETE FROM user_roles WHERE school_id = %s AND school_user_id = %s AND role_id = %s"
             values = (school_id, school_user_id, role["id"])
@@ -292,7 +292,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
 
             if not school:
                 return {
@@ -323,7 +323,7 @@ class User(School):
             """
             values = (school_id,f"ADM/{year}/%")
             self.mycursor.execute(query,values)
-            result = self.mycursor.fetchone()
+            result = self._fetchone()
 
             admission_number = f"ADM/{year}/{result['total'] + 1:04d}"
 
@@ -407,7 +407,7 @@ class User(School):
         query = "SELECT * FROM schools WHERE school_email = %s"
         values = (school_email,)
         self.mycursor.execute(query,values)
-        school = self.mycursor.fetchone()
+        school = self._fetchone()
 
         if not school:
             return {
@@ -427,7 +427,7 @@ class User(School):
         query = "SELECT * FROM school_users WHERE school_id = %s AND user_id = %s"
         values = (school_id,user_id)
         self.mycursor.execute(query,values)
-        school_users = self.mycursor.fetchone()
+        school_users = self._fetchone()
 
         if not school_users:
             return {
@@ -450,7 +450,7 @@ class User(School):
             (school_user_id,)
         )
 
-        roles = self.mycursor.fetchall()
+        roles = self._fetchall()
 
         if not roles:
             return {
@@ -508,7 +508,7 @@ class User(School):
             query = "SELECT * FROM schools where school_email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             school_id = school["school_id"]
             query = "INSERT INTO school_users values(%s,%s,%s)"
             values = (school_id,user_id,Password)
@@ -516,7 +516,7 @@ class User(School):
             query = "SELECT * FROM school_users WHERE user_id = %s AND school_id = %s"
             value = (user_id,school_id)
             self.mycursor.execute(query,value)
-            school_user = self.mycursor.fetchone()
+            school_user = self._fetchone()
             school_user_id = school_user["school_user_id"]
             role_id = "1"
             query = "INSERT INTO user_roles values (%s,%s,%s,)"
@@ -538,7 +538,7 @@ class User(School):
                 query = "SELECT * FROM schools WHERE email = %s"
                 values = (school_email,)
                 self.mycursor.execute(query,values)
-                school = self.mycursor.fetchone()
+                school = self._fetchone()
 
                 if not school:
                     return {
@@ -556,7 +556,7 @@ class User(School):
                 """
                 values = (school_id,email)
                 self.mycursor.execute(query,values)
-                parent = self.mycursor.fetchone()
+                parent = self._fetchone()
 
                 if not parent:
                     return {
@@ -597,7 +597,7 @@ class User(School):
                 """
                 values = (user_id,school_id)
                 self.mycursor.execute(query,values)
-                school_user = self.mycursor.fetchone()
+                school_user = self._fetchone()
 
                 school_user_id = school_user["school_user_id"]
 
