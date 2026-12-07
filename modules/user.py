@@ -183,8 +183,11 @@ class User(School):
                     "status" : False,
                     "message" : "User not found"
                 }
-            query = "INSERT INTO school_users (user_id, school_id) VALUES (%s, %s)"
-            values = (user["id"], school["id"])
+            query = """
+                INSERT INTO school_users (user_id, school_id, status, password_hash)
+                VALUES (%s, %s, %s, %s)
+            """
+            values = (user["user_id"], school["school_id"], "active", user["password_hash"])
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
@@ -203,9 +206,9 @@ class User(School):
             school = self.mycursor.fetchone()
             if school is None:
                 return {"status": False, "message": "School not found"}
-            school_id = school["id"]
-            query = "SELECT * FROM school_users WHERE school_id = %s"
-            values = (school_id,)
+            school_id = school["school_id"]
+            query = "SELECT * FROM school_users WHERE school_id = %s AND school_user_id = %s"
+            values = (school_id,school_user_id)
             self.mycursor.execute(query,values)
             school_user = self.mycursor.fetchone()
             if school_user is None:
@@ -216,9 +219,9 @@ class User(School):
             role = self.mycursor.fetchone()
             if role is None:
                 return {"status": False, "message": "Role not found"}
-            school_user_id = school_user["id"]
+            school_user_id = school_user["school_user_id"]
             query = "INSERT INTO user_roles (school_id, school_user_id, role_id) VALUES (%s, %s, %s)"
-            values = (school_id,school_user_id,role["id"])
+            values = (school_id,school_user_id,role["role_id"])
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
@@ -242,7 +245,7 @@ class User(School):
                     "message" : "School not found"
                 }
             query = "DELETE FROM school_users WHERE user_id = %s AND school_id = %s"
-            values = (user_id, school["id"])
+            values = (user_id, school["school_id"])
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
@@ -276,9 +279,9 @@ class User(School):
             role = self.mycursor.fetchone()
             if role is None:
                 return {"status": False, "message": "Role not found"}
-            school_id = school["id"]
+            school_id = school["school_id"]
             query = "DELETE FROM user_roles WHERE school_id = %s AND school_user_id = %s AND role_id = %s"
-            values = (school_id, school_user_id, role["id"])
+            values = (school_id, school_user_id, role["role_id"])
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
