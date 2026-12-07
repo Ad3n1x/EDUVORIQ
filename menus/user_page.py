@@ -7,7 +7,7 @@ class user_page(User):
     def __init__(self):
         self.conn = conn
         self.mycursor = self.conn.cursor(dictionary=True)
-        
+
     def userUpdate(self,user):
 
         print("""
@@ -27,7 +27,7 @@ class user_page(User):
 
         if option == "1":
             value = input("Enter the new username: ").strip()
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
                 username=value
             )
@@ -38,7 +38,7 @@ class user_page(User):
             self.userUpdate(user)
         elif option == "2":
             value = input("Enter new first name: ").strip()
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
                 first_name=value
             )
@@ -50,7 +50,7 @@ class user_page(User):
         elif option == "3":
             value = input("Enter new last name: ").strip()
 
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
                 last_name=value
             )
@@ -62,7 +62,7 @@ class user_page(User):
         elif option == "4":
             value = input("Enter new middle name: ").strip()
 
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
                 middle_name=value
             )
@@ -74,7 +74,7 @@ class user_page(User):
         elif option == "5":
             value = input("Enter new email: ").strip()
 
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
                 email=value
             )
@@ -82,11 +82,11 @@ class user_page(User):
                 print(response["message"])
                 self.user_page(user)
             print(response["message"])
-            self.userUpdate(user)            
+            self.userUpdate(user)
         elif option == "6":
             value = input("Enter new phone: ").strip()
 
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
                 phone=value
             )
@@ -98,9 +98,9 @@ class user_page(User):
         elif option == "7":
             value = input("Enter new password: ").strip()
 
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
-                password_hash=value
+                password=value
             )
             if response["status"]:
                 print(response["message"])
@@ -119,7 +119,7 @@ class user_page(User):
                 print("[ERROR] Required fields cannot be blank.")
                 return
 
-            response = self.userUpdate(
+            response = self.updateUser(
                 user,
                 username=username,
                 first_name=first_name,
@@ -141,7 +141,7 @@ class user_page(User):
         else:
             print("Invalid option.")
             return
-    
+
     def userDelete(self,user):
         response = self.deleteUser(user)
         if response["status"]:
@@ -149,7 +149,7 @@ class user_page(User):
             self.user_page(user)
         print(response["message"])
         self.userDelete(user)
-       
+
     def Registration(self,user):
         print("\n========== SCHOOL REGISTRATION ==========")
         print("1. Register as Student")
@@ -174,19 +174,14 @@ class user_page(User):
             address = input("Address: ")
 
             print("\n---------- PARENT INFORMATION ----------")
-            parent_first_name = input("Parent First Name: ")
-            parent_last_name = input("Parent Last Name: ")
             parent_email = input("Parent Email: ")
-            parent_phone = input("Parent Phone: ")
-            parent_address = input("Parent Address: ")
-            occupation = input("Parent Occupation: ")
+
 
             response = self.registerSchoolUser(
                 user, school_email, Password,
                 first_name, last_name, middle_name,
                 gender, date_of_birth, email, phone, address,
-                parent_first_name, parent_last_name,
-                parent_email, parent_phone, parent_address, occupation
+                parent_email
             )
 
             if response["status"]:
@@ -228,7 +223,7 @@ class user_page(User):
                 "status": False,
                 "message": "Invalid registration choice"
             }
-    
+
     def schoolUserLogin(self,user):
         school_email = input("Enter school email: ")
         password = input("Enter school password: ")
@@ -239,12 +234,12 @@ class user_page(User):
             print(response["message"])
             pass
         print(response["message"])
-        self.schoolUserLogin(user)    
-    
+        self.schoolUserLogin(user)
+
     def user_page(self,user):
         print("""
-              1.Register 
-              2.Login 
+              1.Register
+              2.Login
               3.School Management
               4.Update User Information
               5.Delete User Account
@@ -267,5 +262,4 @@ class user_page(User):
             from menus.main_page import main_menu
             main = main_menu()
             main.main_menu()
-            
-            
+

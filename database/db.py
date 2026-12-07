@@ -4,11 +4,12 @@ conn = sql.connect(
     host="localhost",
     user="root",
     password="",
-    database="hybrid_db"
+    database="hybrid_db",
+    autocommit=True
 )
 
 mycursor = conn.cursor(dictionary=True)
-conn.autocommit = True
+
 
 def connect():
     return conn

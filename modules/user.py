@@ -7,7 +7,7 @@ class User(School):
     def __init__(self):
         self.conn = connect()
         self.mycursor = self.conn.cursor(dictionary=True)
-    
+
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
         email = email.strip()
@@ -18,13 +18,13 @@ class User(School):
 
     def password_validation(self, password):
         pattern = r"(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[\W]).{8,}"
-        
+
         if re.match(pattern, password):
             return True
         else:
             return False
-    
- 
+
+
     def registerUser(self,username,first_name,last_name,middle_name,email,phone,password):
         status = "active"
         try:
@@ -78,7 +78,7 @@ class User(School):
                         "status": False,
                         "message" : "Inavalid Credentials"
                     }
-            else: 
+            else:
                 return{
                     "status" : False,
                     "message" : "User not found"
@@ -102,7 +102,7 @@ class User(School):
                 "status" : False,
                 "message" : str(e)
             }
-    def updateUser(self,user,first_name = None,last_name = None,middle_name = None,email = None,phone = None,password = None,status = None):
+    def updateUser(self,user,username = None,first_name = None,last_name = None,middle_name = None,email = None,phone = None,password = None,status = None):
         try:
             user_id = user["user_id"]
             email_valid = self.email_validation(email)
@@ -117,9 +117,11 @@ class User(School):
                     "status" : False,
                     "message" : "Invalid password format"
                 }
-            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
-            query = "UPDATE users SET first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
-            values = (first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
+            if password is not None:
+                password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+
+            query = "UPDATE users SET username = %s, first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
+            values = (username,first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
@@ -130,7 +132,7 @@ class User(School):
                 "status": False,
                 "message" : str(e)
             }
-            
+
     def deleteUser(self,user):
         try:
             user_id = user["user_id"]
@@ -146,7 +148,7 @@ class User(School):
                 "status" : "False",
                 "message" : str(e)
             }
-    
+
     def assignUserToSchool(self, user_name, school_email):
         try:
             query = "SELECT * FROM schools WHERE email = %s"
@@ -212,7 +214,7 @@ class User(School):
                 "status" : False,
                 "message" : str(e)
             }
-    
+
     def removeUserFromSchool(self, user_id, school_email):
         try:
             query = "SELECT * FROM schools WHERE email = %s"
@@ -236,7 +238,7 @@ class User(School):
                 "status" : False,
                 "message" : str(e)
             }
-    
+
     def removeUserFromRole(self, school_name, school_user_id, role_code):
         try:
             query = "SELECT * FROM schools WHERE school_name = %s"
@@ -272,7 +274,7 @@ class User(School):
                 "status" : False,
                 "message" : str(e)
             }
-            
+
     def registerSchoolUser(self,user,school_email,Password,first_name,last_name,middle_name,gender,date_of_birth,email,phone,address,parent_email):
         try:
             query = "SELECT * FROM schools WHERE email = %s"
@@ -426,6 +428,7 @@ class User(School):
                 "message": "User not found in this school"
             }
 
+
         school_user_id = school_users["school_user_id"]
 
         # 4. Fetch all assigned roles
@@ -457,7 +460,7 @@ class User(School):
             message = "\nSELECT YOUR ROLE\n"
 
             for index, role in enumerate(roles, start=1):
-                message += f"{index}. {role['role_name']}\n"
+                message += f"{index}. {role["role_name"]}\n"
 
             while True:
                 try:
@@ -526,7 +529,7 @@ class User(School):
                 "status" : "False",
                 "message" : str(e)
             }
-    
+
 
     def registerSchoolParent(self,user,school_email,Password,first_name,last_name,email,phone,address,occupation):
             try:
@@ -630,5 +633,4 @@ class User(School):
                     "message": str(e)
                 }
 
-            
-        
+
