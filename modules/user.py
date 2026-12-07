@@ -416,94 +416,61 @@ class User(School):
                 "message": str(e)
             }
     def loginSchoolUser(self,user,school_email,password):
-        query = "SELECT * FROM schools WHERE school_email = %s"
-        values = (school_email,)
-        self.mycursor.execute(query,values)
-        school = self.mycursor.fetchone()
+        try:
+            query = "SELECT * FROM schools WHERE email = %s"
+            values = (school_email,)
+            self.mycursor.execute(query,values)
+            school = cast(dict[str, Any] | None, self.mycursor.fetchone())
 
-        if not school:
-            return {
-                "status": False,
-                "message": "School not found"
-            }
+            if school is None:
+                return {"status": False, "message": "School not found"}
 
-        school_id = school["school_id"]
-        user_id = user["user_id"]
+            school_id = school["school_id"]
+            user_id = user["user_id"]
 
-        if not bcrypt.checkpw(password.encode(),user["password"].encode()):
-            return {
-                "status": False,
-                "message": "Invalid Credentials"
-            }
+            query = "SELECT * FROM school_users WHERE school_id = %s AND user_id = %s"
+            values = (school_id,user_id)
+            self.mycursor.execute(query,values)
+            school_users = cast(dict[str, Any] | None, self.mycursor.fetchone())
 
-        query = "SELECT * FROM school_users WHERE school_id = %s AND user_id = %s"
-        values = (school_id,user_id)
-        self.mycursor.execute(query,values)
-        school_users = self.mycursor.fetchone()
+            if school_users is None:
+                return {"status": False, "message": "User not found in this school"}
 
-        if not school_users:
-            return {
-                "status": False,
-                "message": "User not found in this school"
-            }
+            stored_hash = school_users.get("password_hash")
+            if isinstance(stored_hash, str):
+                stored_hash = stored_hash.encode("utf-8")
+            if not isinstance(stored_hash, (bytes, bytearray)) or not bcrypt.checkpw(password.encode("utf-8"), bytes(stored_hash)):
+                return {"status": False, "message": "Invalid Credentials"}
 
-        school_user_id = school_users["school_user_id"]
+            school_user_id = school_users["school_user_id"]
+            query = """
+                SELECT r.role_id, r.role_name
+                FROM user_roles ur
+                JOIN roles r ON ur.role_id = r.role_id
+                WHERE ur.school_user_id = %s
+            """
+            self.mycursor.execute(query,(school_user_id,))
+            roles = self.mycursor.fetchall()
 
-        # 4. Fetch all assigned roles
-        query = """
-            SELECT r.role_id, r.role_name
-            FROM user_roles ur
-            JOIN roles r ON ur.role_id = r.role_id
-            WHERE ur.school_user_id = %s
-        """
+            if not roles:
+                return {"status": False, "message": "No roles assigned to this school account"}
 
-        self.mycursor.execute(
-            query,
-            (school_user_id,)
-        )
+            if len(roles) == 1:
+                selected_role = roles[0]
+            else:
+                message = "\nSELECT YOUR ROLE\n"
+                for index, role in enumerate(roles, start=1):
+                    message += f"{index}. {role['role_name']}\n"
 
-        roles = self.mycursor.fetchall()
-
-        if not roles:
-            return {
-                "status": False,
-                "message": "No roles assigned to this school account"
-            }
-
-        # 5. Select active role
-        if len(roles) == 1:
-            selected_role = roles[0]
-
-        else:
-            message = "\nSELECT YOUR ROLE\n"
-
-            for index, role in enumerate(roles, start=1):
-                message += f"{index}. {role['role_name']}\n"
-
-            while True:
-                try:
-                    choice = int(input(message + "\nChoose your role: "))
-
-                    if 1 <= choice <= len(roles):
-                        selected_role = roles[choice - 1]
-                        break
-
-                    return {
-                        "status": False,
-                        "message": "Invalid selection. Try again."
-                    }
-
-                except ValueError:
-                    return {
-                        "status": False,
-                        "message": "Enter a valid number."
-                    }
-
-                except Exception as e:
-                    return {
-                        "status": False,
-                        "message": str(e)
-                    }
+                while True:
+                    try:
+                        choice = int(input(message + "\nChoose your role: "))
+                        if 1 <= choice <= len(roles):
+                            selected_role = roles[choice - 1]
+                            break
+                        print("Invalid selection. Try again.")
+                    except ValueError:
+                        print("Enter a valid number.")
 
             return {
                 "status": True,
@@ -513,6 +480,9 @@ class User(School):
                 "active_role": selected_role,
                 "roles": roles
             }
+        except Exception as e:
+            return {"status": False, "message": str(e)}
+
     def createSchoolAdministrator(self,user,school_email,Password):
         try:
             user_id = user["user_id"]
