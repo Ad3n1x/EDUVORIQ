@@ -335,6 +335,20 @@ class User(School):
 
             admission_number = f"ADM/{year}/{int(result['total']) + 1:04d}"
 
+            query = """
+                SELECT * FROM parents
+                WHERE school_id = %s AND email = %s
+            """
+            values = (school_id,parent_email)
+            self.mycursor.execute(query,values)
+            parent = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            if parent is None:
+                return {
+                    "status": False,
+                    "message": "Parent email not found. Register the parent with the school first."
+                }
+            parent_id = parent["parent_id"]
+
             password_hash = bcrypt.hashpw(
                 Password.encode(),
                 bcrypt.gensalt()
@@ -371,20 +385,6 @@ class User(School):
             self.mycursor.execute(query,values)
 
             student_id = self.mycursor.lastrowid
-
-            query = """
-                SELECT * FROM parents
-                WHERE school_id = %s AND email = %s
-            """
-            values = (school_id,parent_email)
-            self.mycursor.execute(query,values)
-            parent = cast(dict[str, Any] | None, self.mycursor.fetchone())
-            if parent is None:
-                return {
-                    "status": False,
-                    "message": "Parent email not found. Register the parent with the school first."
-                }
-            parent_id = parent["parent_id"]
 
             query = """
                 INSERT INTO student_parents
