@@ -26,6 +26,9 @@ class User(School):
             return False
 
     def password_validation(self, password):
+        if not isinstance(password, str):
+            return False
+
         pattern = r"(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[\W]).{8,}"
 
         if re.match(pattern, password):
@@ -140,7 +143,7 @@ class User(School):
                 return {"status": False, "message": "Password is required"}
             password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
             query = "UPDATE users SET first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
-            values = (first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
+            values = (first_name,last_name,middle_name,email,phone,password_hash,status,user_id)
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
