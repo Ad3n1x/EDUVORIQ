@@ -27,7 +27,7 @@ class user_page(User):
 
         if option == "1":
             value = input("Enter the new username: ").strip()
-            response = self.userUpdate(
+            response = super().updateUser(
                 user,
                 username=value
             )
@@ -100,14 +100,14 @@ class user_page(User):
 
             response = self.userUpdate(
                 user,
-                password_hash=value
+                password=value
             )
             if response["status"]:
                 print(response["message"])
                 self.user_page(user)
             print(response["message"])
             self.userUpdate(user)
-        elif option == "6":
+        elif option == "8":
             username = input("Enter new username: ").strip()
             first_name = input("Enter new firstname: ").strip()
             last_name = input("Enter new lastname: ").strip()
@@ -185,8 +185,7 @@ class user_page(User):
                 user, school_email, Password,
                 first_name, last_name, middle_name,
                 gender, date_of_birth, email, phone, address,
-                parent_first_name, parent_last_name,
-                parent_email, parent_phone, parent_address, occupation
+                parent_email
             )
 
             if response["status"]:
@@ -233,13 +232,11 @@ class user_page(User):
         school_email = input("Enter school email: ")
         password = input("Enter school password: ")
         response = self.loginSchoolUser(user,school_email,password)
-        school = response["school"]
-        school_users = response["school_users"]
         if response["status"]:
             print(response["message"])
-            pass
+            return response
         print(response["message"])
-        self.schoolUserLogin(user)    
+        return response    
     
     def user_page(self,user):
         print("""
