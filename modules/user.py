@@ -9,6 +9,12 @@ class User(School):
         self.conn = connect()
         self.mycursor = self.conn.cursor(dictionary=True)
 
+    def _fetchone(self) -> dict[str, Any] | None:
+        return cast(dict[str, Any] | None, self.mycursor.fetchone())
+
+    def _fetchall(self) -> list[dict[str, Any]]:
+        return cast(list[dict[str, Any]], self.mycursor.fetchall())
+
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
         if not isinstance(email, str):
@@ -46,7 +52,9 @@ class User(School):
                     "status" : False,
                     "message" : "Invalid password format"
                 }
-            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+            if not isinstance(password, str):
+                return {"status": False, "message": "Password is required"}
+            password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
             query = """
             INSERT INTO users
             (username, first_name, last_name, middle_name, email, phone, password_hash, status)
@@ -68,7 +76,7 @@ class User(School):
             query = "SELECT * FROM users WHERE email = %s"
             values = (email,)
             self.mycursor.execute(query,values)
-            user = self.mycursor.fetchone()
+            user = self._fetchone()
             user = cast(dict[str, Any] | None, user)
             if user:
                 stored_hash = user.get("password_hash")
@@ -100,7 +108,7 @@ class User(School):
             query = "SELECT * FROM users where email = %s"
             values = (user_email,)
             self.mycursor.execute(query,values)
-            user = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            user = cast(dict[str, Any] | None, self._fetchone())
             if user is None:
                 return {"status": False, "message": "User not found"}
             return {
@@ -128,7 +136,9 @@ class User(School):
                     "status" : False,
                     "message" : "Invalid password format"
                 }
-            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+            if not isinstance(password, str):
+                return {"status": False, "message": "Password is required"}
+            password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
             query = "UPDATE users SET first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
             values = (first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
             self.mycursor.execute(query,values)
@@ -163,11 +173,11 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             query = "SELECT * from users where username = %s"
             values = (user_name,)
             self.mycursor.execute(query,values)
-            user = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            user = cast(dict[str, Any] | None, self._fetchone())
             if not school:
                 return {
                     "status" : False,
@@ -198,20 +208,20 @@ class User(School):
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             if school is None:
                 return {"status": False, "message": "School not found"}
             school_id = school["school_id"]
             query = "SELECT * FROM school_users WHERE school_id = %s AND school_user_id = %s"
             values = (school_id,school_user_id)
             self.mycursor.execute(query,values)
-            school_user = self.mycursor.fetchone()
+            school_user = self._fetchone()
             if school_user is None:
                 return {"status": False, "message": "School user not found"}
             query = "SELECT * FROM roles WHERE role_name = %s"
             values = (role_name,)
             self.mycursor.execute(query,values)
-            role = self.mycursor.fetchone()
+            role = self._fetchone()
             if role is None:
                 return {"status": False, "message": "Role not found"}
             school_user_id = school_user["school_user_id"]
@@ -233,7 +243,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -257,7 +267,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -271,7 +281,7 @@ class User(School):
                 }
             values = (role_code,)
             self.mycursor.execute(query,values)
-            role = self.mycursor.fetchone()
+            role = self._fetchone()
             if role is None:
                 return {"status": False, "message": "Role not found"}
             school_id = school["school_id"]
@@ -293,7 +303,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = self._fetchone()
 
             if not school:
                 return {
@@ -324,7 +334,7 @@ class User(School):
             """
             values = (school_id,f"ADM/{year}/%")
             self.mycursor.execute(query,values)
-            result = self.mycursor.fetchone()
+            result = self._fetchone()
             if result is None or result.get("total") is None:
                 return {
                     "status": False,
@@ -339,7 +349,7 @@ class User(School):
             """
             values = (school_id,parent_email)
             self.mycursor.execute(query,values)
-            parent = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            parent = cast(dict[str, Any] | None, self._fetchone())
             if parent is None:
                 return {
                     "status": False,
@@ -416,9 +426,8 @@ class User(School):
     def loginSchoolUser(self,user,school_email,password):
         try:
             query = "SELECT * FROM schools WHERE email = %s"
-            values = (school_email,)
-            self.mycursor.execute(query,values)
-            school = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            self.mycursor.execute(query, (school_email,))
+            school = self._fetchone()
 
             if school is None:
                 return {"status": False, "message": "School not found"}
@@ -427,9 +436,8 @@ class User(School):
             user_id = user["user_id"]
 
             query = "SELECT * FROM school_users WHERE school_id = %s AND user_id = %s"
-            values = (school_id,user_id)
-            self.mycursor.execute(query,values)
-            school_users = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            self.mycursor.execute(query, (school_id, user_id))
+            school_users = self._fetchone()
 
             if school_users is None:
                 return {"status": False, "message": "User not found in this school"}
@@ -437,38 +445,33 @@ class User(School):
             stored_hash = school_users.get("password_hash")
             if isinstance(stored_hash, str):
                 stored_hash = stored_hash.encode("utf-8")
-            if not isinstance(stored_hash, (bytes, bytearray)) or not bcrypt.checkpw(password.encode("utf-8"), bytes(stored_hash)):
+
+            if (
+                not isinstance(password, str)
+                or not isinstance(stored_hash, (bytes, bytearray))
+                or not bcrypt.checkpw(password.encode("utf-8"), bytes(stored_hash))
+            ):
                 return {"status": False, "message": "Invalid Credentials"}
 
-        school_user_id = school_users["school_user_id"]
-
-        # 4. Fetch all assigned roles
-        query = """
-            SELECT r.role_id, r.role_name
-            FROM user_roles ur
-            JOIN roles r ON ur.role_id = r.role_id
-            WHERE ur.school_user_id = %s
-        """
-
-        self.mycursor.execute(
-            query,
-            (school_user_id,)
-        )
-
-        roles = self.mycursor.fetchall()
+            school_user_id = school_users["school_user_id"]
+            query = """
+                SELECT r.role_id, r.role_name
+                FROM user_roles ur
+                JOIN roles r ON ur.role_id = r.role_id
+                WHERE ur.school_user_id = %s
+            """
+            self.mycursor.execute(query, (school_user_id,))
+            roles = self._fetchall()
 
             if not roles:
                 return {"status": False, "message": "No roles assigned to this school account"}
 
-        # 5. Select active role
-        if len(roles) == 1:
-            selected_role = roles[0]
-
-        else:
-            message = "\nSELECT YOUR ROLE\n"
-
-            for index, role in enumerate(roles, start=1):
-                message += f"{index}. {role['role_name']}\n"
+            if len(roles) == 1:
+                selected_role = roles[0]
+            else:
+                message = "\nSELECT YOUR ROLE\n"
+                for index, role in enumerate(roles, start=1):
+                    message += f"{index}. {role['role_name']}\n"
 
                 while True:
                     try:
@@ -500,7 +503,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            school = cast(dict[str, Any] | None, self._fetchone())
             if school is None:
                 return {"status": False, "message": "School not found"}
 
@@ -535,7 +538,7 @@ class User(School):
                 query = "SELECT * FROM schools WHERE email = %s"
                 values = (school_email,)
                 self.mycursor.execute(query,values)
-                school = self.mycursor.fetchone()
+                school = self._fetchone()
 
                 if not school:
                     return {
@@ -553,7 +556,7 @@ class User(School):
                 """
                 values = (school_id,email)
                 self.mycursor.execute(query,values)
-                parent = self.mycursor.fetchone()
+                parent = self._fetchone()
 
                 if not parent:
                     return {
@@ -594,7 +597,7 @@ class User(School):
                 """
                 values = (user_id,school_id)
                 self.mycursor.execute(query,values)
-                school_user = self.mycursor.fetchone()
+                school_user = self._fetchone()
                 if school_user is None:
                     return {
                         "status": False,
