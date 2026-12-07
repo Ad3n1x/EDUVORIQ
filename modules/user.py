@@ -206,15 +206,21 @@ class User(School):
             values = (school_name,)
             self.mycursor.execute(query,values)
             school = self._fetchone()
+            if school is None:
+                return {"status": False, "message": "School not found"}
             school_id = school["id"]
             query = "SELECT * FROM school_users WHERE school_id = %s"
             values = (school_id,)
             self.mycursor.execute(query,values)
             school_user = self._fetchone()
+            if school_user is None:
+                return {"status": False, "message": "School user not found"}
             query = "SELECT * FROM roles WHERE role_name = %s"
             values = (role_name,)
             self.mycursor.execute(query,values)
             role = self._fetchone()
+            if role is None:
+                return {"status": False, "message": "Role not found"}
             school_user_id = school_user["id"]
             query = "INSERT INTO user_roles (school_id, school_user_id, role_id) VALUES (%s, %s, %s)"
             values = (school_id,school_user_id,role["id"])
@@ -273,6 +279,8 @@ class User(School):
             values = (role_code,)
             self.mycursor.execute(query,values)
             role = self._fetchone()
+            if role is None:
+                return {"status": False, "message": "Role not found"}
             school_id = school["id"]
             query = "DELETE FROM user_roles WHERE school_id = %s AND school_user_id = %s AND role_id = %s"
             values = (school_id, school_user_id, role["id"])
@@ -324,8 +332,13 @@ class User(School):
             values = (school_id,f"ADM/{year}/%")
             self.mycursor.execute(query,values)
             result = self._fetchone()
+            if result is None or result.get("total") is None:
+                return {
+                    "status": False,
+                    "message": "Could not generate an admission number"
+                }
 
-            admission_number = f"ADM/{year}/{result['total'] + 1:04d}"
+            admission_number = f"ADM/{year}/{int(result['total']) + 1:04d}"
 
             password_hash = bcrypt.hashpw(
                 Password.encode(),
@@ -509,6 +522,8 @@ class User(School):
             values = (school_email,)
             self.mycursor.execute(query,values)
             school = self._fetchone()
+            if school is None:
+                return {"status": False, "message": "School not found"}
             school_id = school["school_id"]
             query = "INSERT INTO school_users values(%s,%s,%s)"
             values = (school_id,user_id,Password)
@@ -517,6 +532,8 @@ class User(School):
             value = (user_id,school_id)
             self.mycursor.execute(query,value)
             school_user = self._fetchone()
+            if school_user is None:
+                return {"status": False, "message": "School administrator account was not created"}
             school_user_id = school_user["school_user_id"]
             role_id = "1"
             query = "INSERT INTO user_roles values (%s,%s,%s,)"
@@ -598,6 +615,11 @@ class User(School):
                 values = (user_id,school_id)
                 self.mycursor.execute(query,values)
                 school_user = self._fetchone()
+                if school_user is None:
+                    return {
+                        "status": False,
+                        "message": "Parent school account could not be found after creation"
+                    }
 
                 school_user_id = school_user["school_user_id"]
 
