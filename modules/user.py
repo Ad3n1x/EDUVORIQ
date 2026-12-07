@@ -2,6 +2,7 @@ from database import connect
 import re
 from .school import School
 import bcrypt
+from typing import Any, cast
 conn = connect()
 class User(School):
     def __init__(self):
@@ -10,8 +11,10 @@ class User(School):
     
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
+        if not isinstance(email, str):
+            return False
         email = email.strip()
-        if re.match(pattern, email):
+        if re.fullmatch(pattern, email):
             return True
         else:
             return False
@@ -19,7 +22,7 @@ class User(School):
     def password_validation(self, password):
         pattern = r"(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[\W]).{8,}"
         
-        if re.match(pattern, password):
+        if isinstance(password, str) and re.fullmatch(pattern, password):
             return True
         else:
             return False
@@ -66,8 +69,12 @@ class User(School):
             values = (email,)
             self.mycursor.execute(query,values)
             user = self.mycursor.fetchone()
+            user = cast(dict[str, Any] | None, user)
             if user:
-                if bcrypt.checkpw(password.encode(),user["password_hash"].encode()):
+                stored_hash = user.get("password_hash")
+                if isinstance(stored_hash, str):
+                    stored_hash = stored_hash.encode("utf-8")
+                if isinstance(password, str) and isinstance(stored_hash, (bytes, bytearray)) and bcrypt.checkpw(password.encode("utf-8"), bytes(stored_hash)):
                     return {
                         "status" : True,
                         "message" : "Login successful",
@@ -93,44 +100,53 @@ class User(School):
             query = "SELECT * FROM users where email = %s"
             values = (user_email,)
             self.mycursor.execute(query,values)
+            user = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            if user is None:
+                return {"status": False, "message": "User not found"}
             return {
                 "status" : True,
-                "message" : "User Has Been Found"
+                "message" : "User Has Been Found",
+                "user": user
             }
         except Exception as e:
             return {
                 "status" : False,
                 "message" : str(e)
             }
-    def updateUser(self,user,first_name = None,last_name = None,middle_name = None,email = None,phone = None,password = None,status = None):
+    def updateUser(self,user,first_name = None,last_name = None,middle_name = None,email = None,phone = None,password = None,status = None,username = None):
         try:
             user_id = user["user_id"]
-            email_valid = self.email_validation(email)
-            if not email_valid:
-                return {
-                    "status" : False,
-                    "message" : "Invalid email format"
-                }
-            password_valid = self.password_validation(password)
-            if not password_valid:
-                return {
-                    "status" : False,
-                    "message" : "Invalid password format"
-                }
-            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
-            query = "UPDATE users SET first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
-            values = (first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
-            self.mycursor.execute(query,values)
-            return {
-                "status" : True,
-                "message": "User updated successfully"
-            }
+            updates = []
+            values = []
+            for column, value in (
+                ("username", username),
+                ("first_name", first_name),
+                ("last_name", last_name),
+                ("middle_name", middle_name),
+                ("email", email),
+                ("phone", phone),
+                ("status", status)
+            ):
+                if value is not None:
+                    if column == "email" and not self.email_validation(value):
+                        return {"status": False, "message": "Invalid email format"}
+                    updates.append(f"{column} = %s")
+                    values.append(value)
+            if password is not None:
+                if not self.password_validation(password):
+                    return {"status": False, "message": "Invalid password format"}
+                password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+                updates.append("password_hash = %s")
+                values.append(password_hash)
+            if not updates:
+                return {"status": False, "message": "No information was provided to update"}
+            query = "UPDATE users SET " + ", ".join(updates) + " WHERE user_id = %s"
+            values.append(user_id)
+            self.mycursor.execute(query, tuple(values))
+            return {"status": True, "message": "User updated successfully"}
         except Exception as e:
-            return {
-                "status": False,
-                "message" : str(e)
-            }
-            
+            return {"status": False, "message": str(e)}
+    
     def deleteUser(self,user):
         try:
             user_id = user["user_id"]
@@ -138,12 +154,12 @@ class User(School):
             values = (user_id,)
             self.mycursor.execute(query,values)
             return {
-                "status" : "True",
-                "message" : "User deleted Sucsessfully"
+                "status" : True,
+                "message" : "User deleted Successfully"
             }
         except Exception as e:
             return {
-                "status" : "False",
+                "status" : False,
                 "message" : str(e)
             }
     
@@ -155,7 +171,8 @@ class User(School):
             school = self.mycursor.fetchone()
             query = "SELECT * from users where username = %s"
             values = (user_name,)
-            user = self.mycursor.fetchone()
+            self.mycursor.execute(query,values)
+            user = cast(dict[str, Any] | None, self.mycursor.fetchone())
             if not school:
                 return {
                     "status" : False,
@@ -356,14 +373,18 @@ class User(School):
             student_id = self.mycursor.lastrowid
 
             query = """
-                INSERT INTO parents
-                (school_id,email)
-                VALUES (%s,%s)
+                SELECT * FROM parents
+                WHERE school_id = %s AND email = %s
             """
             values = (school_id,parent_email)
             self.mycursor.execute(query,values)
-
-            parent_id = self.mycursor.lastrowid
+            parent = cast(dict[str, Any] | None, self.mycursor.fetchone())
+            if parent is None:
+                return {
+                    "status": False,
+                    "message": "Parent email not found. Register the parent with the school first."
+                }
+            parent_id = parent["parent_id"]
 
             query = """
                 INSERT INTO student_parents
