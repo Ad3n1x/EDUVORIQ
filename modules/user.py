@@ -486,38 +486,37 @@ class User(School):
     def createSchoolAdministrator(self,user,school_email,Password):
         try:
             user_id = user["user_id"]
-            role_id = "1"
-            query = "SELECT * FROM schools where school_email = %s"
+            if not self.password_validation(Password):
+                return {"status": False, "message": "Invalid password format"}
+
+            query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self.mycursor.fetchone()
+            school = cast(dict[str, Any] | None, self.mycursor.fetchone())
             if school is None:
                 return {"status": False, "message": "School not found"}
+
             school_id = school["school_id"]
-            query = "INSERT INTO school_users values(%s,%s,%s)"
-            values = (school_id,user_id,Password)
+            password_hash = bcrypt.hashpw(Password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+            query = """
+                INSERT INTO school_users
+                (school_id,user_id,status,password_hash)
+                VALUES (%s,%s,%s,%s)
+            """
+            values = (school_id,user_id,"active",password_hash)
             self.mycursor.execute(query,values)
-            query = "SELECT * FROM school_users WHERE user_id = %s AND school_id = %s"
-            value = (user_id,school_id)
-            self.mycursor.execute(query,value)
-            school_user = self.mycursor.fetchone()
-            if school_user is None:
-                return {"status": False, "message": "School administrator account was not created"}
-            school_user_id = school_user["school_user_id"]
-            role_id = "1"
-            query = "INSERT INTO user_roles values (%s,%s,%s,)"
-            values = (school_id,school_user_id,role_id)
+            school_user_id = self.mycursor.lastrowid
+
+            query = """
+                INSERT INTO user_roles
+                (school_id,school_user_id,role_id)
+                VALUES (%s,%s,%s)
+            """
+            values = (school_id,school_user_id,1)
             self.mycursor.execute(query,values)
-            return {
-                "status" : "True",
-                "message" : "Admin added successfully"
-            }
+            return {"status": True, "message": "Admin added successfully"}
         except Exception as e:
-            return {
-                "status" : "False",
-                "message" : str(e)
-            }
-    
+            return {"status": False, "message": str(e)}
 
     def registerSchoolParent(self,user,school_email,Password,first_name,last_name,email,phone,address,occupation):
             try:
