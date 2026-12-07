@@ -27,7 +27,7 @@ class user_page(User):
 
         if option == "1":
             value = input("Enter the new username: ").strip()
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 username=value
             )
@@ -38,7 +38,7 @@ class user_page(User):
             self.userUpdate(user)
         elif option == "2":
             value = input("Enter new first name: ").strip()
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 first_name=value
             )
@@ -50,7 +50,7 @@ class user_page(User):
         elif option == "3":
             value = input("Enter new last name: ").strip()
 
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 last_name=value
             )
@@ -62,7 +62,7 @@ class user_page(User):
         elif option == "4":
             value = input("Enter new middle name: ").strip()
 
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 middle_name=value
             )
@@ -74,7 +74,7 @@ class user_page(User):
         elif option == "5":
             value = input("Enter new email: ").strip()
 
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 email=value
             )
@@ -86,7 +86,7 @@ class user_page(User):
         elif option == "6":
             value = input("Enter new phone: ").strip()
 
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 phone=value
             )
@@ -98,7 +98,7 @@ class user_page(User):
         elif option == "7":
             value = input("Enter new password: ").strip()
 
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 password=value
             )
@@ -107,7 +107,7 @@ class user_page(User):
                 self.user_page(user)
             print(response["message"])
             self.userUpdate(user)
-        elif option == "6":
+        elif option == "8":
             username = input("Enter new username: ").strip()
             first_name = input("Enter new firstname: ").strip()
             last_name = input("Enter new lastname: ").strip()
@@ -119,7 +119,7 @@ class user_page(User):
                 print("[ERROR] Required fields cannot be blank.")
                 return
 
-            response = self.updateUser(
+            response = super().updateUser(
                 user,
                 username=username,
                 first_name=first_name,
@@ -228,13 +228,11 @@ class user_page(User):
         school_email = input("Enter school email: ")
         password = input("Enter school password: ")
         response = self.loginSchoolUser(user,school_email,password)
-        school = response["school"]
-        school_users = response["school_users"]
         if response["status"]:
             print(response["message"])
-            pass
+            return response
         print(response["message"])
-        self.schoolUserLogin(user)
+        return response
 
     def user_page(self,user):
         print("""
