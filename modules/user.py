@@ -2,22 +2,13 @@ from database import connect
 import re
 from .school import School
 import bcrypt
-from typing import Any, Protocol, Sequence, cast
 conn = connect()
-
-
-class DictionaryCursor(Protocol):
-    """Typing contract for a MySQL Connector dictionary cursor."""
-    lastrowid: int | None
-    def execute(self, operation: str, params: Sequence[Any] | dict[str, Any] | None = None) -> Any: ...
-    def fetchone(self) -> dict[str, Any] | None: ...
-    def fetchall(self) -> list[dict[str, Any]]: ...
 
 
 class User(School):
     def __init__(self):
         self.conn = connect()
-        self.mycursor: DictionaryCursor = cast(DictionaryCursor, self.conn.cursor(dictionary=True))
+        self.mycursor = self.conn.cursor(dictionary=True)
 
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
