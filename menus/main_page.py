@@ -8,8 +8,6 @@ class main_menu(User):
         ("3", "About Eduvoriq", ""),
         ("4", "Help - show me how to get started", ""),
         ("5", "AI Chatbot", "Ask EDUVORIQ questions before logging in."),
-        ("6", "Speech to Text", "Turn spoken words into text."),
-        ("7", "Text to Speech", "Read typed text aloud."),
         ("0", "Exit", ""),
     ]
 
@@ -164,7 +162,7 @@ class main_menu(User):
         while True:
             if translated_menu is not None and translated_sections is not None:
                 title, subtitle, items, prompt = translated_menu
-                get_started, more_information, ai_tools = translated_sections
+                get_started, more_information = translated_sections
                 item_text = {key: (label, hint) for key, label, hint in items}
                 print(
                     f"""
@@ -184,13 +182,8 @@ class main_menu(User):
               3. {item_text['3'][0]}
               4. {item_text['4'][0]}
 
-              {ai_tools}
               5. {item_text['5'][0]}
                  {item_text['5'][1]}
-              6. {item_text['6'][0]}
-                 {item_text['6'][1]}
-              7. {item_text['7'][0]}
-                 {item_text['7'][1]}
 
               0. {item_text['0'][0]}
             ==================================================
@@ -216,13 +209,8 @@ class main_menu(User):
               3. About Eduvoriq
               4. Help - show me how to get started
 
-              AI TOOLS
               5. AI Chatbot
                  Ask EDUVORIQ questions before logging in.
-              6. Speech to Text
-                 Turn spoken words into text.
-              7. Text to Speech
-                 Read typed text aloud.
 
               0. Exit
             ==================================================
@@ -245,15 +233,9 @@ class main_menu(User):
                 print("\n" + about)
             elif option == "4":
                 self._show_help()
-            elif option in {"5", "6", "7"}:
+            elif option == "5":
                 from menus.ai_page import ai_page
-                ai_tools = ai_page(role="general")
-                if option == "5":
-                    ai_tools.chatbot()
-                elif option == "6":
-                    ai_tools.speech_to_text()
-                elif option == "7":
-                    ai_tools.text_to_speech()
+                ai_page(role="general").chatbot()
             elif option == "0":
                 goodbye = "Thank you for using Eduvoriq. Goodbye."
                 if menu_language:
