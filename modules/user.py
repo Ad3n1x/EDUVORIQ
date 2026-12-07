@@ -2,11 +2,20 @@ from database import connect
 import re
 from .school import School
 import bcrypt
+from typing import Any, cast
 conn = connect()
 class User(School):
     def __init__(self):
         self.conn = connect()
         self.mycursor = self.conn.cursor(dictionary=True)
+
+    def _fetchone(self) -> dict[str, Any] | None:
+        """Return one dictionary row from the dictionary cursor."""
+        return cast(dict[str, Any] | None, self.mycursor.fetchone())
+
+    def _fetchall(self) -> list[dict[str, Any]]:
+        """Return dictionary rows from the dictionary cursor."""
+        return cast(list[dict[str, Any]], self.mycursor.fetchall())
     
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
@@ -67,7 +76,15 @@ class User(School):
             self.mycursor.execute(query,values)
             user = self.mycursor.fetchone()
             if user:
-                if bcrypt.checkpw(password.encode(),user["password_hash"].encode()):
+                stored_hash = user["password_hash"]
+                if isinstance(stored_hash, str):
+                    stored_hash = stored_hash.encode("utf-8")
+                if not isinstance(stored_hash, bytes):
+                    return {
+                        "status": False,
+                        "message": "Stored password hash is invalid"
+                    }
+                if bcrypt.checkpw(password.encode("utf-8"), stored_hash):
                     return {
                         "status" : True,
                         "message" : "Login successful",
@@ -111,13 +128,18 @@ class User(School):
                     "status" : False,
                     "message" : "Invalid email format"
                 }
+            if not password:
+                return {
+                    "status": False,
+                    "message": "Password is required"
+                }
             password_valid = self.password_validation(password)
             if not password_valid:
                 return {
                     "status" : False,
                     "message" : "Invalid password format"
                 }
-            password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+            password_hash = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
             query = "UPDATE users SET first_name = %s, last_name = %s, middle_name = %s, email = %s, phone = %s, password_hash = %s, status = %s WHERE user_id = %s"
             values = (first_name,last_name,middle_name,email,phone,password_hash,status,email,user_id)
             self.mycursor.execute(query,values)
