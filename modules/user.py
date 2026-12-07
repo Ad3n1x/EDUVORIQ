@@ -2,21 +2,12 @@ from database import connect
 import re
 from .school import School
 import bcrypt
-from typing import Any, cast
 conn = connect()
 class User(School):
     def __init__(self):
         self.conn = connect()
         self.mycursor = self.conn.cursor(dictionary=True)
 
-    def _fetchone(self) -> dict[str, Any] | None:
-        """Return one dictionary row from the dictionary cursor."""
-        return cast(dict[str, Any] | None, self.mycursor.fetchone())
-
-    def _fetchall(self) -> list[dict[str, Any]]:
-        """Return dictionary rows from the dictionary cursor."""
-        return cast(list[dict[str, Any]], self.mycursor.fetchall())
-    
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
         email = email.strip()
@@ -74,7 +65,7 @@ class User(School):
             query = "SELECT * FROM users WHERE email = %s"
             values = (email,)
             self.mycursor.execute(query,values)
-            user = self._fetchone()
+            user = self.mycursor.fetchone()
             if user:
                 stored_hash = user["password_hash"]
                 if isinstance(stored_hash, str):
@@ -174,10 +165,10 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self._fetchone()
+            school = self.mycursor.fetchone()
             query = "SELECT * from users where username = %s"
             values = (user_name,)
-            user = self._fetchone()
+            user = self.mycursor.fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -205,20 +196,20 @@ class User(School):
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
             self.mycursor.execute(query,values)
-            school = self._fetchone()
+            school = self.mycursor.fetchone()
             if school is None:
                 return {"status": False, "message": "School not found"}
             school_id = school["id"]
             query = "SELECT * FROM school_users WHERE school_id = %s"
             values = (school_id,)
             self.mycursor.execute(query,values)
-            school_user = self._fetchone()
+            school_user = self.mycursor.fetchone()
             if school_user is None:
                 return {"status": False, "message": "School user not found"}
             query = "SELECT * FROM roles WHERE role_name = %s"
             values = (role_name,)
             self.mycursor.execute(query,values)
-            role = self._fetchone()
+            role = self.mycursor.fetchone()
             if role is None:
                 return {"status": False, "message": "Role not found"}
             school_user_id = school_user["id"]
@@ -240,7 +231,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self._fetchone()
+            school = self.mycursor.fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -264,7 +255,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
             self.mycursor.execute(query,values)
-            school = self._fetchone()
+            school = self.mycursor.fetchone()
             if not school:
                 return {
                     "status" : False,
@@ -278,7 +269,7 @@ class User(School):
                 }
             values = (role_code,)
             self.mycursor.execute(query,values)
-            role = self._fetchone()
+            role = self.mycursor.fetchone()
             if role is None:
                 return {"status": False, "message": "Role not found"}
             school_id = school["id"]
@@ -300,7 +291,7 @@ class User(School):
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self._fetchone()
+            school = self.mycursor.fetchone()
 
             if not school:
                 return {
@@ -331,7 +322,7 @@ class User(School):
             """
             values = (school_id,f"ADM/{year}/%")
             self.mycursor.execute(query,values)
-            result = self._fetchone()
+            result = self.mycursor.fetchone()
             if result is None or result.get("total") is None:
                 return {
                     "status": False,
@@ -420,7 +411,7 @@ class User(School):
         query = "SELECT * FROM schools WHERE school_email = %s"
         values = (school_email,)
         self.mycursor.execute(query,values)
-        school = self._fetchone()
+        school = self.mycursor.fetchone()
 
         if not school:
             return {
@@ -440,7 +431,7 @@ class User(School):
         query = "SELECT * FROM school_users WHERE school_id = %s AND user_id = %s"
         values = (school_id,user_id)
         self.mycursor.execute(query,values)
-        school_users = self._fetchone()
+        school_users = self.mycursor.fetchone()
 
         if not school_users:
             return {
@@ -463,7 +454,7 @@ class User(School):
             (school_user_id,)
         )
 
-        roles = self._fetchall()
+        roles = self.mycursor.fetchall()
 
         if not roles:
             return {
@@ -521,7 +512,7 @@ class User(School):
             query = "SELECT * FROM schools where school_email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
-            school = self._fetchone()
+            school = self.mycursor.fetchone()
             if school is None:
                 return {"status": False, "message": "School not found"}
             school_id = school["school_id"]
@@ -531,7 +522,7 @@ class User(School):
             query = "SELECT * FROM school_users WHERE user_id = %s AND school_id = %s"
             value = (user_id,school_id)
             self.mycursor.execute(query,value)
-            school_user = self._fetchone()
+            school_user = self.mycursor.fetchone()
             if school_user is None:
                 return {"status": False, "message": "School administrator account was not created"}
             school_user_id = school_user["school_user_id"]
@@ -555,7 +546,7 @@ class User(School):
                 query = "SELECT * FROM schools WHERE email = %s"
                 values = (school_email,)
                 self.mycursor.execute(query,values)
-                school = self._fetchone()
+                school = self.mycursor.fetchone()
 
                 if not school:
                     return {
@@ -573,7 +564,7 @@ class User(School):
                 """
                 values = (school_id,email)
                 self.mycursor.execute(query,values)
-                parent = self._fetchone()
+                parent = self.mycursor.fetchone()
 
                 if not parent:
                     return {
@@ -614,7 +605,7 @@ class User(School):
                 """
                 values = (user_id,school_id)
                 self.mycursor.execute(query,values)
-                school_user = self._fetchone()
+                school_user = self.mycursor.fetchone()
                 if school_user is None:
                     return {
                         "status": False,
