@@ -34,50 +34,83 @@ class main_menu(User):
         prompt = self._translate_text(ai, "What would you like to do?", target)
         return title, subtitle, translated, prompt
 
-    def _choose_menu_language(self):
-        """Ask for the interface language before displaying the main menu."""
-        print(
-            """
-            ==========================================
-                    EDUVORIQ LANGUAGE SETUP
-            ==========================================
-            Choose the language for the main menu.
-            Press Enter to continue in English.
-            """
-        )
+    def _speak(self, text):
+        """Read interface text aloud when the user enabled speech output."""
+        if not getattr(self, "read_aloud", False) or not text:
+            return
+        result = self.ai.speak(text)
+        if not isinstance(result, dict) or not result.get("status"):
+            message = result.get("message") if isinstance(result, dict) else None
+            print("[VOICE OUTPUT UNAVAILABLE]", message or "Continuing with text.")
 
+    def _menu_input(self, prompt):
+        """Use voice for menu commands when enabled, with keyboard fallback."""
+        if getattr(self, "voice_input", False):
+            self._speak(prompt)
+            result = self.ai.record_and_transcribe(
+                language=getattr(self, "menu_language", None)
+            )
+            if isinstance(result, dict) and result.get("status"):
+                spoken = result.get("text", "").strip()
+                if spoken:
+                    print("\\nRecognised:", spoken)
+                    return spoken.lower()
+            print("Voice input was not recognised. You can type your choice.")
+        return input(prompt + " ").strip().lower()
+
+    def _startup_setup(self):
+        """Collect language and accessibility preferences before showing menus."""
         from modules.ai_services.manager import AIManager
-        ai = AIManager()
-        languages = ai.supported_languages()
 
-        if not isinstance(languages, dict) or not languages or languages.get("status") is False:
-            message = languages.get("message") if isinstance(languages, dict) else None
-            print(message or "Translation is unavailable. English will be used.")
-            return None
+        self.ai = AIManager()
+        self.menu_language = None
+        self.read_aloud = False
+        self.voice_input = False
 
-        print("\nAvailable languages:")
-        for code, name in languages.items():
-            if isinstance(name, str):
-                print(f"  {code} - {name}")
+        print("""
+==================================================
+              EDUVORIQ STARTUP SETUP
+==================================================
+Choose your preferred language and accessibility
+options. The main menu will appear after setup.
+""")
+        languages = self.ai.supported_languages()
+        if isinstance(languages, dict) and languages and languages.get("status") is not False:
+            print("Available languages:")
+            for code, name in sorted(languages.items()):
+                if isinstance(name, str):
+                    print(f"  {code} - {name}")
+        else:
+            languages = {"en": "English"}
+            print("Translation service unavailable; English is available.")
 
-        target = input(
-            "\nLanguage code (press Enter for English): "
-        ).strip().lower()
+        target = input("Preferred language code (Enter for English): ").strip().lower()
+        if target and target != "en":
+            if target not in languages or not isinstance(languages.get(target), str):
+                print("Language not recognised. English will be used.")
+            else:
+                test = self.ai.translate("Welcome to Eduvoriq", "en", target)
+                if isinstance(test, dict) and test.get("status"):
+                    self.menu_language = target
+                else:
+                    print("Translation is unavailable for that language. English will be used.")
 
-        if not target or target == "en":
-            return None
+        print("\\nAccessibility preferences:")
+        read_choice = input("Should EDUVORIQ read prompts and menu options aloud? (y/N): ").strip().lower()
+        self.read_aloud = read_choice in ("y", "yes")
+        if self.read_aloud and not self.ai.is_enabled("text_to_speech"):
+            print("Text-to-speech is disabled. Menu text will be displayed normally.")
+            self.read_aloud = False
 
-        if target not in languages or not isinstance(languages.get(target), str):
-            print("Language code not recognised. English will be used.")
-            return None
+        voice_choice = input("Would you like to speak your menu choices instead of typing? (y/N): ").strip().lower()
+        self.voice_input = voice_choice in ("y", "yes")
+        if self.voice_input and not self.ai.is_enabled("speech_to_text"):
+            print("Speech recognition is disabled. Keyboard input will be used.")
+            self.voice_input = False
 
-        test = ai.translate("Welcome to Eduvoriq", "en", target)
-        if not isinstance(test, dict) or not test.get("status"):
-            message = test.get("message") if isinstance(test, dict) else None
-            print(message or "Translation failed. English will be used.")
-            return None
-
-        return target
+        if self.read_aloud:
+            self._speak("Startup setup is complete. Welcome to Eduvoriq.")
+        return self.menu_language
 
     def _show_help(self):
         print(
@@ -145,8 +178,8 @@ class main_menu(User):
         user_page().user_page(response["user"])
 
     def main_menu(self):
-        # Select the language before displaying the menu.
-        menu_language = self._choose_menu_language()
+        # Complete language and accessibility setup before displaying the menu.
+        menu_language = self._startup_setup()
         translated_menu = None
         translated_sections = None
 
@@ -189,7 +222,15 @@ class main_menu(User):
             ==================================================
                     """
                 )
-                option = input(prompt + " ").strip().lower()
+                self._speak("\\n".join([
+                    title, subtitle, get_started,
+                    item_text["1"][0], item_text["1"][1],
+                    item_text["2"][0], item_text["2"][1],
+                    more_information, item_text["3"][0],
+                    item_text["4"][0], item_text["5"][0],
+                    item_text["5"][1], item_text["0"][0]
+                ]))
+                option = self._menu_input(prompt)
             else:
                 print(
                     """
@@ -216,7 +257,13 @@ class main_menu(User):
             ==================================================
                     """
                 )
-                option = input("What would you like to do? ").strip().lower()
+                self._speak(
+                    "Welcome to Eduvoriq. Your school management and learning system. "
+                    "Get started. 1. Create an account. 2. Log in. "
+                    "More information. 3. About Eduvoriq. "
+                    "4. Help. 5. AI Chatbot. 0. Exit."
+                )
+                option = self._menu_input("What would you like to do?")
 
             if option == "1":
                 self.createUser()
