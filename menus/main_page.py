@@ -184,6 +184,14 @@ class main_menu(User):
               3. {item_text['3'][0]}
               4. {item_text['4'][0]}
 
+              {ai_tools}
+              5. {item_text['5'][0]}
+                 {item_text['5'][1]}
+              6. {item_text['6'][0]}
+                 {item_text['6'][1]}
+              7. {item_text['7'][0]}
+                 {item_text['7'][1]}
+
               0. {item_text['0'][0]}
             ==================================================
                     """
@@ -207,6 +215,14 @@ class main_menu(User):
               MORE INFORMATION
               3. About Eduvoriq
               4. Help - show me how to get started
+
+              AI TOOLS
+              5. AI Chatbot
+                 Ask EDUVORIQ questions before logging in.
+              6. Speech to Text
+                 Turn spoken words into text.
+              7. Text to Speech
+                 Read typed text aloud.
 
               0. Exit
             ==================================================
