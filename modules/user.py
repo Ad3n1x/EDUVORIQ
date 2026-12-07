@@ -84,12 +84,8 @@ class User(School):
             values = (email,)
             self.mycursor.execute(query,values)
             user = self.mycursor.fetchone()
-            user = user
             if user:
-                stored_hash = user.get("password_hash")
-                if isinstance(stored_hash, str):
-                    stored_hash = stored_hash.encode("utf-8")
-                if isinstance(password, str) and isinstance(stored_hash, (bytes, bytearray)) and bcrypt.checkpw(password.encode("utf-8"), bytes(stored_hash)):
+                if bcrypt.checkpw(password.encode(), user["password_hash"].encode()):
                     return {
                         "status" : True,
                         "message" : "Login successful",
