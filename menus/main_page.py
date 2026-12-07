@@ -53,8 +53,16 @@ class main_menu(User):
             if isinstance(result, dict) and result.get("status"):
                 spoken = result.get("text", "").strip()
                 if spoken:
-                    print("\\nRecognised:", spoken)
-                    return spoken.lower()
+                    print("\nRecognised:", spoken)
+                    spoken = spoken.lower().strip()
+                    spoken_numbers = {
+                        "zero": "0", "one": "1", "first": "1",
+                        "two": "2", "second": "2",
+                        "three": "3", "third": "3",
+                        "four": "4", "fourth": "4",
+                        "five": "5", "fifth": "5"
+                    }
+                    return spoken_numbers.get(spoken, spoken)
             print("Voice input was not recognised. You can type your choice.")
         return input(prompt + " ").strip().lower()
 
@@ -95,7 +103,7 @@ options. The main menu will appear after setup.
                 else:
                     print("Translation is unavailable for that language. English will be used.")
 
-        print("\\nAccessibility preferences:")
+        print("\nAccessibility preferences:")
         read_choice = input("Should EDUVORIQ read prompts and menu options aloud? (y/N): ").strip().lower()
         self.read_aloud = read_choice in ("y", "yes")
         if self.read_aloud and not self.ai.is_enabled("text_to_speech"):
@@ -222,7 +230,7 @@ options. The main menu will appear after setup.
             ==================================================
                     """
                 )
-                self._speak("\\n".join([
+                self._speak("\n".join([
                     title, subtitle, get_started,
                     item_text["1"][0], item_text["1"][1],
                     item_text["2"][0], item_text["2"][1],
