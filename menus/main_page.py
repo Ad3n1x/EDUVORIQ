@@ -22,10 +22,10 @@ class main_menu(User):
         login = self.Login_account(email,password)
         if login["status"]:
             print(login["message"])
-            user = login["user"]
+            account = login["user"]
             from menus.user_page import user_page
-            user = user_page()
-            user.user_page(user)
+            page = user_page()
+            page.user_page(account)
         else:
             print(login["message"])
             self.LoginUser()
