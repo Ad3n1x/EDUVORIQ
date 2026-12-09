@@ -68,14 +68,14 @@ class accessibility_page:
         },
         "ha": {
             "sifili": 0,
-            "daya": 1, "biyu": 2, "uku": 3, "hudu": 4, "biyar": 5,
+            "daya": 1, "ɗaya": 1, "biyu": 2, "uku": 3, "hudu": 4, "huɗu": 4, "biyar": 5,
             "shida": 6, "bakwai": 7, "takwas": 8, "tara": 9, "goma": 10,
             "goma sha daya": 11, "goma sha biyu": 12,
             "goma sha uku": 13, "goma sha hudu": 14,
             "goma sha biyar": 15, "goma sha shida": 16,
             "goma sha bakwai": 17, "goma sha takwas": 18,
             "goma sha tara": 19, "ashirin": 20,
-            "ashirin da daya": 21, "ashirin da biyu": 22,
+            "ashirin da daya": 21, "ashirin da ɗaya": 21, "ashirin da biyu": 22,
             "ashirin da uku": 23, "ashirin da hudu": 24,
             "ashirin da biyar": 25, "ashirin da shida": 26,
             "ashirin da bakwai": 27, "ashirin da takwas": 28,
@@ -188,14 +188,20 @@ class accessibility_page:
             if option.isdigit():
                 return option
 
-            language = detected_language or getattr(self, "language", "en")
-            words = self.NUMBER_WORDS.get(
-                language,
-                self.NUMBER_WORDS.get(
-                    getattr(self, "language", "en"), self.NUMBER_WORDS["en"]
-                )
-            )
-            return str(words.get(option, option))
+            # Try the detected language first, then the chosen interface
+            # language, then the remaining dictionaries for mixed-language speech.
+            languages = [
+                detected_language,
+                getattr(self, "language", "en")
+            ]
+            languages.extend(self.NUMBER_WORDS.keys())
+
+            for language in languages:
+                words = self.NUMBER_WORDS.get(language)
+                if words and option in words:
+                    return str(words[option])
+
+            return option
 
         except Exception as error:
             print(f"Voice input failed: {error}")
