@@ -116,7 +116,7 @@ class accessibility_page:
             character for character in text
             if not unicodedata.combining(character)
         )
-        text = re.sub(r"[^\\w\\s]", " ", text)
+        text = re.sub(r"[^\w\s]", " ", text)
         return " ".join(text.split())
 
     def accessibility(self, text):
