@@ -1,5 +1,7 @@
 from modules.user import User
 import pyttsx3
+
+
 class main_menu(User):
     text = """
     WELCOME TO EDUVORIQ
@@ -15,19 +17,63 @@ class main_menu(User):
     0. Exit
 
     """
+
+    def accessibility(self, text):
+        from modules.accessibility import translate
+
+        if not hasattr(self, "accessibility_setup"):
+            self.translator = translate()
+
+            self.language = input("""What Language Do You Want:
+            en for English
+            ar for Arabic
+            es for Spanish
+            it for Italian
+            de for German
+            fr for French
+
+            Enter language code: """).strip().casefold()
+
+            response = self.translator.translate(
+                "Do you want it to be read aloud (yes/no): ",
+                self.language
+            )
+
+            if response["status"]:
+                tts_prompt = response["trans_text"]
+            else:
+                print(response["message"])
+                tts_prompt = "Do you want it to be read aloud (yes/no): "
+
+            self.tts = input(tts_prompt).strip().casefold()
+            self.accessibility_setup = True
+
+        response = self.translator.translate(text, self.language)
+
+        if response["status"]:
+            text = response["trans_text"]
+        else:
+            print(response["message"])
+
+        if self.tts in ("yes", "y"):
+            pyttsx3.speak(text)
+
+        return text
+
     def createUser(self):
-        tts = input("Do you want it to be read aloud(yes/no): ")
-        if tts == "yes":
-            # pyttsx3.speak()
-            pass
-        username = input("Enter username: ")
-        email = input("Enter email: ")
-        password = input("Enter password: ")
-        first_name = input("Enter First Name: ")
-        last_name = input("Enter last name: ")
-        middle_name = input("Enter middle name: ")
-        phone = input("Enter phone: ")
-        create = self.registerUser(username,first_name,last_name,middle_name,email,phone,password)
+        username = input(self.accessibility("Enter username: "))
+        email = input(self.accessibility("Enter email: "))
+        password = input(self.accessibility("Enter password: "))
+        first_name = input(self.accessibility("Enter First Name: "))
+        last_name = input(self.accessibility("Enter last name: "))
+        middle_name = input(self.accessibility("Enter middle name: "))
+        phone = input(self.accessibility("Enter phone: "))
+
+        create = self.registerUser(
+            username, first_name, last_name,
+            middle_name, email, phone, password
+        )
+
         if create["status"]:
             print(create["message"])
             self.main_menu()
@@ -35,9 +81,11 @@ class main_menu(User):
             print(create["message"])
 
     def LoginUser(self):
-        email = input("Enter your email: ")
-        password = input("Enter your password: ")
-        login = self.Login_account(email,password)
+        email = input(self.accessibility("Enter your email: "))
+        password = input(self.accessibility("Enter your password: "))
+
+        login = self.Login_account(email, password)
+
         if login["status"]:
             print(login["message"])
             account = login["user"]
@@ -48,36 +96,10 @@ class main_menu(User):
             print(login["message"])
             self.LoginUser()
 
-    def accessibility(self):
-        from modules.accessibility import translate
-
-        text = main_menu.text
-
-        second_language = input("""What Language Do You Want:
-        en for English
-        ar for Arabic
-        es for Spanish
-        it for Italian
-        de for German
-        fr for French
-
-        Enter language code: """).strip().casefold()
-
-        trans = translate()
-        response = trans.translate(text, second_language)
-
-        if response["status"]:
-            print(response["trans_text"])
-        else:
-            print(response["message"])
-        tts = input("Do you want it to be read aloud (yes/no): ")
-        if tts == "yes":
-            pyttsx3.speak(response["trans_text"])
-
-
     def main_menu(self):
-        self.accessibility()
-        option = input("Enter your option: ")
+        print(self.accessibility(main_menu.text))
+        option = input(self.accessibility("Enter your option: "))
+
         if option == "1":
             self.createUser()
         elif option == "2":
