@@ -7,6 +7,7 @@ import pyttsx3
 class accessibility_page:
     NUMBER_WORDS = {
         "en": {
+            "zero": 0,
             "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
             "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
             "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
@@ -17,6 +18,7 @@ class accessibility_page:
             "twenty eight": 28, "twenty nine": 29, "thirty": 30
         },
         "fr": {
+            "zero": 0,
             "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4,
             "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9,
             "dix": 10, "onze": 11, "douze": 12, "treize": 13,
@@ -28,6 +30,7 @@ class accessibility_page:
             "trente": 30
         },
         "es": {
+            "cero": 0,
             "uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4,
             "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9,
             "diez": 10, "once": 11, "doce": 12, "trece": 13,
@@ -39,6 +42,7 @@ class accessibility_page:
             "veintinueve": 29, "treinta": 30
         },
         "de": {
+            "null": 0,
             "eins": 1, "zwei": 2, "drei": 3, "vier": 4, "funf": 5,
             "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10,
             "elf": 11, "zwolf": 12, "dreizehn": 13, "vierzehn": 14,
@@ -51,6 +55,7 @@ class accessibility_page:
             "neunundzwanzig": 29, "dreissig": 30
         },
         "it": {
+            "zero": 0,
             "uno": 1, "una": 1, "due": 2, "tre": 3, "quattro": 4,
             "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9,
             "dieci": 10, "undici": 11, "dodici": 12, "tredici": 13,
@@ -62,6 +67,7 @@ class accessibility_page:
             "trenta": 30
         },
         "ha": {
+            "sifili": 0,
             "daya": 1, "biyu": 2, "uku": 3, "hudu": 4, "biyar": 5,
             "shida": 6, "bakwai": 7, "takwas": 8, "tara": 9, "goma": 10,
             "goma sha daya": 11, "goma sha biyu": 12,
@@ -76,6 +82,7 @@ class accessibility_page:
             "ashirin da tara": 29, "talatin": 30
         },
         "yo": {
+            "odo": 0,
             "okan": 1, "eji": 2, "eta": 3, "erin": 4, "arun": 5,
             "efa": 6, "eje": 7, "ejo": 8, "esan": 9, "ewa": 10,
             "mokanla": 11, "mejila": 12, "metala": 13, "merinla": 14,
@@ -87,6 +94,7 @@ class accessibility_page:
             "mokandinlogbon": 29, "ogbon": 30
         },
         "ar": {
+            "صفر": 0,
             "واحد": 1, "واحدة": 1, "اثنان": 2, "اثنين": 2,
             "ثلاثة": 3, "اربعة": 4, "خمسة": 5, "ستة": 6,
             "سبعة": 7, "ثمانية": 8, "تسعة": 9, "عشرة": 10,
@@ -101,14 +109,6 @@ class accessibility_page:
         }
     }
 
-    def __init__(self):
-        self.accessibility_setup = False
-        self.translator = None
-        self.language = "en"
-        self.tts = "no"
-        self.voice_input = "no"
-        self.stt = None
-
     @staticmethod
     def normalize_text(text):
         text = unicodedata.normalize("NFKD", str(text).casefold())
@@ -122,7 +122,7 @@ class accessibility_page:
     def accessibility(self, text):
         from modules.accessibility import translate
 
-        if not self.accessibility_setup:
+        if not getattr(self, "accessibility_setup", False):
             self.translator = translate()
 
             self.language = input(
@@ -169,7 +169,7 @@ class accessibility_page:
 
         from modules.accessibility import speech_to_text
 
-        if self.stt is None:
+        if getattr(self, "stt", None) is None:
             self.stt = speech_to_text()
 
         try:
@@ -188,9 +188,12 @@ class accessibility_page:
             if option.isdigit():
                 return option
 
-            language = detected_language or self.language
+            language = detected_language or getattr(self, "language", "en")
             words = self.NUMBER_WORDS.get(
-                language, self.NUMBER_WORDS.get(self.language, self.NUMBER_WORDS["en"])
+                language,
+                self.NUMBER_WORDS.get(
+                    getattr(self, "language", "en"), self.NUMBER_WORDS["en"]
+                )
             )
             return str(words.get(option, option))
 
