@@ -1,88 +1,137 @@
-import argostranslate
 import argostranslate.translate as tr
 import whisper
-class translate():
-    def translate(self,text,second_language):
+import sounddevice as sd
+import numpy as np
+from scipy.io.wavfile import write
+
+
+class translate:
+    def translate(self, text, second_language):
         try:
-            translate_text = tr.translate(text,"en",second_language)
-            return{
-                "status":True,
-                "trans_text" : translate_text
+            translate_text = tr.translate(text, "en", second_language)
+            return {
+                "status": True,
+                "trans_text": translate_text
             }
         except Exception as e:
-            return{
+            return {
                 "status": False,
                 "message": str(e)
             }
 
 
+class speech_to_text:
     SAMPLE_RATE = 16000
-    DURATION = 10
     AUDIO_FILE = "speech.wav"
     VOICE_FILE = "voice.mp3"
 
-
-    print("Loading Whisper model")
-
-    model = whisper.load_model("base")
-    # print(whisper.available_models())
-    print("Whisper loaded successfully")
+    SILENCE_DURATION = 5
+    MAX_DURATION = 60
+    START_TIMEOUT = 10
+    CHUNK_DURATION = 0.25
+    SILENCE_THRESHOLD = 500
 
     Languages = {
-        "1" : {
+        "1": {
             "name": "French",
             "code": "fr",
             "voice": "fr-FR-DeniseNeural"
         },
-        "2" : {
+        "2": {
             "name": "Spanish",
             "code": "es",
-            "voice": "es-ES-ElviraNeural"},
-        "3" : {
+            "voice": "es-ES-ElviraNeural"
+        },
+        "3": {
             "name": "German",
             "code": "de",
             "voice": "de-DE-KatjaNeural"
         },
-        "4" : {
+        "4": {
             "name": "Italian",
             "code": "it",
-            "voice": "it-IT-ElsaNeural"},
-        "5" : {
+            "voice": "it-IT-ElsaNeural"
+        },
+        "5": {
             "name": "Yoruba",
             "code": "yo",
-            "voice": "yo-NG-AminaNeural"},
-        "6" : {
+            "voice": "yo-NG-AminaNeural"
+        },
+        "6": {
             "name": "Arabic",
             "code": "ar",
-            "voice": "ar-SA-HamedNeural"},
-        "7" : {
+            "voice": "ar-SA-HamedNeural"
+        },
+        "7": {
             "name": "Hausa",
             "code": "ha",
-            "voice": "ha-Latn-NG-AminuNeural"},
+            "voice": "ha-Latn-NG-AminuNeural"
+        }
     }
 
+    def __init__(self):
+        print("Loading Whisper model...")
+        self.model = whisper.load_model("base")
+        print("Whisper loaded successfully")
+
     def record_audio(self):
-        print("speak now\n")
-        data =sd.rec(
-            int(DURATION * SAMPLE_RATE),
-            samplerate=SAMPLE_RATE,
+        print("Speak now...")
+
+        audio_chunks = []
+        silence_time = 0
+        elapsed_time = 0
+        speech_started = False
+
+        chunk_size = int(
+            self.SAMPLE_RATE * self.CHUNK_DURATION
+        )
+
+        with sd.InputStream(
+            samplerate=self.SAMPLE_RATE,
             channels=1,
             dtype="int16"
+        ) as stream:
+
+            while elapsed_time < self.MAX_DURATION:
+                audio, _ = stream.read(chunk_size)
+                audio_chunks.append(audio.copy())
+
+                volume = np.sqrt(
+                    np.mean(audio.astype(np.float32) ** 2)
+                )
+
+                elapsed_time += self.CHUNK_DURATION
+
+                if volume > self.SILENCE_THRESHOLD:
+                    speech_started = True
+                    silence_time = 0
+                elif speech_started:
+                    silence_time += self.CHUNK_DURATION
+
+                    if silence_time >= self.SILENCE_DURATION:
+                        print("Recording stopped.")
+                        break
+
+                elif elapsed_time >= self.START_TIMEOUT:
+                    raise TimeoutError("No speech detected.")
+
+        if not speech_started:
+            raise TimeoutError("No speech detected.")
+
+        audio_data = np.concatenate(audio_chunks, axis=0)
+
+        write(
+            self.AUDIO_FILE,
+            self.SAMPLE_RATE,
+            audio_data
         )
-        sd.wait()
 
-        write(AUDIO_FILE,
-              SAMPLE_RATE,
-              data)
-    self.record_audio()
+    def speech_to_text(self):
+        self.record_audio()
 
-    def speech_to_text():
-        result = model.transcribe(AUDIO_FILE)
+        result = self.model.transcribe(self.AUDIO_FILE)
+
         text = result["text"]
         language = result["language"]
 
         return text, language
-    record_audio()
-    text, language = speech_to_text()
-    print("you said ", text)
-    print("Language: ", language)
