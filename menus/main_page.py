@@ -18,7 +18,8 @@ class main_menu(User):
     def createUser(self):
         tts = input("Do you want it to be read aloud(yes/no): ")
         if tts == "yes":
-            pyttsx.speak()
+            # pyttsx3.speak()
+            pass
         username = input("Enter username: ")
         email = input("Enter email: ")
         password = input("Enter password: ")
