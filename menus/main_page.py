@@ -30,7 +30,8 @@ class main_menu(User):
                 print(response["message"])
                 tts_prompt = "Do you want it to be read aloud (yes/no): "
 
-            self.tts = input(tts_prompt).strip().casefold()
+            print(tts_prompt, end="")
+            self.tts = input().strip().casefold()
             self.accessibility_setup = True
 
         response = self.translator.translate(text, self.language)
@@ -40,45 +41,60 @@ class main_menu(User):
         else:
             print(response["message"])
 
+        print(text)
+
         if self.tts in ("yes", "y"):
             pyttsx3.speak(text)
 
-        return text
-
     def createUser(self):
-        username = input(self.accessibility("Enter username: "))
-        email = input(self.accessibility("Enter email: "))
-        password = input(self.accessibility("Enter password: "))
-        first_name = input(self.accessibility("Enter First Name: "))
-        last_name = input(self.accessibility("Enter last name: "))
-        middle_name = input(self.accessibility("Enter middle name: "))
-        phone = input(self.accessibility("Enter phone: "))
+        self.accessibility("Enter username: ")
+        username = input()
+
+        self.accessibility("Enter email: ")
+        email = input()
+
+        self.accessibility("Enter password: ")
+        password = input()
+
+        self.accessibility("Enter First Name: ")
+        first_name = input()
+
+        self.accessibility("Enter last name: ")
+        last_name = input()
+
+        self.accessibility("Enter middle name: ")
+        middle_name = input()
+
+        self.accessibility("Enter phone: ")
+        phone = input()
 
         create = self.registerUser(
             username, first_name, last_name,
             middle_name, email, phone, password
         )
 
+        self.accessibility(create["message"])
+
         if create["status"]:
-            print(self.accessibility(create["message"]))
             self.main_menu()
-        else:
-            print(self.accessibility(create["message"]))
 
     def LoginUser(self):
-        email = input(self.accessibility("Enter your email: "))
-        password = input(self.accessibility("Enter your password: "))
+        self.accessibility("Enter your email: ")
+        email = input()
+
+        self.accessibility("Enter your password: ")
+        password = input()
 
         login = self.Login_account(email, password)
 
+        self.accessibility(login["message"])
+
         if login["status"]:
-            self.accessibility(print(login["message"]))
             user = login["user"]
             from menus.user_page import user_page
             page = user_page()
             page.user_page(user)
         else:
-            print(login["message"])
             self.LoginUser()
 
     def main_menu(self):
@@ -96,15 +112,16 @@ class main_menu(User):
         0. Exit
 
         """
-        print(self.accessibility(text))
-        option = input(self.accessibility("Enter your option: "))
+        self.accessibility(text)
+        self.accessibility("Enter your option: ")
+        option = input()
 
         if option == "1":
             self.createUser()
         elif option == "2":
             self.LoginUser()
         elif option == "3":
-            print("About System")
+            self.accessibility("About System")
         elif option == "0":
-            print("Exiting...")
+            self.accessibility("Exiting...")
             exit()
