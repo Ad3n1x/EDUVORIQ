@@ -3,21 +3,6 @@ import pyttsx3
 
 
 class main_menu(User):
-    text = """
-    WELCOME TO EDUVORIQ
-
-    1. Create User Account
-
-    2. Login
-
-    3. About System
-
-    4. Help
-
-    0. Exit
-
-    """
-
     def accessibility(self, text):
         from modules.accessibility import translate
 
@@ -97,7 +82,21 @@ class main_menu(User):
             self.LoginUser()
 
     def main_menu(self):
-        print(self.accessibility(main_menu.text))
+        text = """
+        WELCOME TO EDUVORIQ
+
+        1. Create User Account
+
+        2. Login
+
+        3. About System
+
+        4. Help
+
+        0. Exit
+
+        """
+        print(self.accessibility(text))
         option = input(self.accessibility("Enter your option: "))
 
         if option == "1":
