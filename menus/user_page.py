@@ -4,10 +4,6 @@ from modules import User
 conn = connect()
 
 class user_page(User):
-    def __init__(self):
-        self.conn = conn
-        self.mycursor = self.conn.cursor(dictionary=True)
-
     def userUpdate(self,user):
 
         print("""

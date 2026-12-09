@@ -8,7 +8,6 @@ conn = connect()
 class User(School):
     def __init__(self):
         self.conn = connect()
-        self.mycursor = self.conn.cursor(dictionary=True)
 
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
@@ -115,7 +114,7 @@ class User(School):
                 "status" : False,
                 "message" : str(e)
             }
-    def updateUser(self,user,first_name = None,last_name = None,middle_name = None,email = None,phone = None,password = None,status = None):
+    def updateUser(self,user,username = None,first_name = None,last_name = None,middle_name = None,email = None,phone = None,password = None,status = None):
         try:
             user_id = user["user_id"]
             email_valid = self.email_validation(email)

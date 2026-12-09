@@ -10,6 +10,5 @@ conn = sql.connect(
 
 mycursor = conn.cursor(dictionary=True)
 
-
 def connect():
     return conn

@@ -4,10 +4,6 @@ from database import connect
 conn = connect()
 
 class school_page(User):
-    def __init__(self):
-        self.conn = conn
-        self.mycursor = self.conn.cursor(dictionary=True)
-
     def Schoolregister(self, user):
         print("Register School")
         school_name = input("Enter School Name: ")
