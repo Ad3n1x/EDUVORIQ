@@ -40,53 +40,10 @@ CREATE TABLE `academic_sessions` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ai_provider_settings`
---
-
-CREATE TABLE `ai_provider_settings` (
-  `provider_code` varchar(50) NOT NULL,
-  `provider_name` varchar(100) NOT NULL,
-  `model_name` varchar(150) DEFAULT NULL,
-  `is_available` tinyint(1) NOT NULL DEFAULT 1,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
 -- --------------------------------------------------------
 
 --
--- Table structure for table `ai_services`
---
-
-CREATE TABLE `ai_services` (
-  `service_id` int(11) NOT NULL,
-  `service_name` varchar(100) NOT NULL,
-  `service_code` varchar(50) NOT NULL,
-  `description` text DEFAULT NULL,
-  `status` enum('active','inactive') DEFAULT 'active',
-  `is_available` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
 -- --------------------------------------------------------
-
---
--- Table structure for table `ai_usage_logs`
---
-
-CREATE TABLE `ai_usage_logs` (
-  `log_id` bigint(20) UNSIGNED NOT NULL,
-  `school_id` bigint(20) UNSIGNED NOT NULL,
-  `user_id` bigint(20) UNSIGNED DEFAULT NULL,
-  `service_code` varchar(50) NOT NULL,
-  `provider_code` varchar(50) DEFAULT NULL,
-  `status` enum('success','failed') NOT NULL,
-  `input_units` int(10) UNSIGNED NOT NULL DEFAULT 0,
-  `output_units` int(10) UNSIGNED NOT NULL DEFAULT 0,
-  `error_message` text DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -427,17 +384,6 @@ CREATE TABLE `platform_admins` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
-
---
--- Table structure for table `platform_ai_services`
---
-
-CREATE TABLE `platform_ai_services` (
-  `id` int(11) NOT NULL,
-  `service_id` int(11) NOT NULL,
-  `is_enabled` tinyint(1) DEFAULT 1,
-  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -808,29 +754,6 @@ ALTER TABLE `academic_sessions`
   ADD UNIQUE KEY `uq_sessions_name` (`school_id`,`session_name`);
 
 --
--- Indexes for table `ai_provider_settings`
---
-ALTER TABLE `ai_provider_settings`
-  ADD PRIMARY KEY (`provider_code`);
-
---
--- Indexes for table `ai_services`
---
-ALTER TABLE `ai_services`
-  ADD PRIMARY KEY (`service_id`),
-  ADD UNIQUE KEY `service_code` (`service_code`);
-
---
--- Indexes for table `ai_usage_logs`
---
-ALTER TABLE `ai_usage_logs`
-  ADD PRIMARY KEY (`log_id`),
-  ADD KEY `idx_ai_usage_school` (`school_id`,`created_at`),
-  ADD KEY `idx_ai_usage_user` (`user_id`,`created_at`),
-  ADD KEY `idx_ai_usage_service` (`service_code`),
-  ADD KEY `fk_ai_usage_provider` (`provider_code`);
-
---
 -- Indexes for table `announcements`
 --
 ALTER TABLE `announcements`
@@ -998,13 +921,6 @@ ALTER TABLE `platform_admins`
   ADD PRIMARY KEY (`platform_admin_id`),
   ADD UNIQUE KEY `uq_platform_admin_username` (`username`),
   ADD UNIQUE KEY `uq_platform_admin_email` (`email`);
-
---
--- Indexes for table `platform_ai_services`
---
-ALTER TABLE `platform_ai_services`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `service_id` (`service_id`);
 
 --
 -- Indexes for table `quizzes`
@@ -1175,18 +1091,6 @@ ALTER TABLE `academic_sessions`
   MODIFY `session_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `ai_services`
---
-ALTER TABLE `ai_services`
-  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
-
---
--- AUTO_INCREMENT for table `ai_usage_logs`
---
-ALTER TABLE `ai_usage_logs`
-  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT for table `announcements`
 --
 ALTER TABLE `announcements`
@@ -1289,12 +1193,6 @@ ALTER TABLE `platform_admins`
   MODIFY `platform_admin_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `platform_ai_services`
---
-ALTER TABLE `platform_ai_services`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT for table `quizzes`
 --
 ALTER TABLE `quizzes`
@@ -1393,15 +1291,6 @@ ALTER TABLE `users`
 --
 ALTER TABLE `academic_sessions`
   ADD CONSTRAINT `fk_sessions_school` FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`);
-
---
--- Constraints for table `ai_usage_logs`
---
-ALTER TABLE `ai_usage_logs`
-  ADD CONSTRAINT `fk_ai_usage_provider` FOREIGN KEY (`provider_code`) REFERENCES `ai_provider_settings` (`provider_code`) ON DELETE SET NULL,
-  ADD CONSTRAINT `fk_ai_usage_school` FOREIGN KEY (`school_id`) REFERENCES `schools` (`school_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `fk_ai_usage_service` FOREIGN KEY (`service_code`) REFERENCES `ai_services` (`service_code`),
-  ADD CONSTRAINT `fk_ai_usage_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `announcements`
@@ -1527,12 +1416,6 @@ ALTER TABLE `parents`
 ALTER TABLE `payments`
   ADD CONSTRAINT `fk_payments_invoice` FOREIGN KEY (`school_id`,`invoice_id`) REFERENCES `fee_invoices` (`school_id`, `invoice_id`),
   ADD CONSTRAINT `fk_payments_receiver` FOREIGN KEY (`school_id`,`received_by_school_user_id`) REFERENCES `school_users` (`school_id`, `school_user_id`);
-
---
--- Constraints for table `platform_ai_services`
---
-ALTER TABLE `platform_ai_services`
-  ADD CONSTRAINT `platform_ai_services_ibfk_1` FOREIGN KEY (`service_id`) REFERENCES `ai_services` (`service_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `quizzes`
