@@ -1,12 +1,12 @@
 from database import connect
 from modules import User
-
+from menus.accessibility_page import accessibility_page
 conn = connect()
 
-class user_page(User):
+class user_page(User,accessibility_page):
     def userUpdate(self,user):
 
-        print("""
+        self.accessibility("""
         1. Username
         2. Firstname
         3. Lastname
@@ -22,7 +22,8 @@ class user_page(User):
         option = input("Enter your option: ").strip()
 
         if option == "1":
-            value = input("Enter the new username: ").strip()
+            self.accessibility("Enter the new username: ")
+            value = input().strip().casefold()
             response = super().updateUser(
                 user,
                 username=value
@@ -33,7 +34,8 @@ class user_page(User):
             print(response["message"])
             self.userUpdate(user)
         elif option == "2":
-            value = input("Enter new first name: ").strip()
+            self.accessibility("Enter new first name: ")
+            value = input().casefold().strip()
             response = super().updateUser(
                 user,
                 first_name=value
@@ -44,8 +46,8 @@ class user_page(User):
             print(response["message"])
             self.userUpdate(user)
         elif option == "3":
-            value = input("Enter new last name: ").strip()
-
+            self.accessibility("Enter new last name: ")
+            value = input().casefold().strip()
             response = super().updateUser(
                 user,
                 last_name=value
@@ -56,8 +58,8 @@ class user_page(User):
             print(response["message"])
             self.userUpdate(user)
         elif option == "4":
-            value = input("Enter new middle name: ").strip()
-
+            self.accessibility("Enter new middle name: ")
+            value = input().casefold().strip()
             response = super().updateUser(
                 user,
                 middle_name=value
@@ -68,8 +70,8 @@ class user_page(User):
             print(response["message"])
             self.userUpdate(user)
         elif option == "5":
-            value = input("Enter new email: ").strip()
-
+            self.accessibility("Enter new email: ")
+            value = input().casefold().strip()
             response = super().updateUser(
                 user,
                 email=value
@@ -80,8 +82,8 @@ class user_page(User):
             print(response["message"])
             self.userUpdate(user)
         elif option == "6":
-            value = input("Enter new phone: ").strip()
-
+            self.accessibility("Enter new phone: ")
+            value = input().strip().casefold()
             response = super().updateUser(
                 user,
                 phone=value
@@ -92,8 +94,8 @@ class user_page(User):
             print(response["message"])
             self.userUpdate(user)
         elif option == "7":
-            value = input("Enter new password: ").strip()
-
+            self.accessibility("Enter new password: ")
+            value = input().strip().casefold()
             response = super().updateUser(
                 user,
                 password=value
@@ -104,13 +106,20 @@ class user_page(User):
             print(response["message"])
             self.userUpdate(user)
         elif option == "8":
-            username = input("Enter new username: ").strip()
-            first_name = input("Enter new firstname: ").strip()
-            last_name = input("Enter new lastname: ").strip()
-            middle_name = input("Enter new middlename: ").strip()
-            email = input("Enter email: ")
-            phone = input("Enter new phone: ")
-            password = input("Enter Password: ")
+            self.accessibility("new username: ")
+            username = input().strip().casefold()
+            self.accessibility("Enter new firstname: ")
+            first_name = input().strip().casefold()
+            self.accessibility("Enter new lastname: ")
+            last_name = input().strip().casefold()
+            self.accessibility("Enter new middlename: ")
+            middle_name = input().strip().casefold()
+            self.accessibility("Enter email: ")
+            email = input().strip().casefold()
+            self.accessibility("Enter new phone: ")
+            phone = input().strip().casefold()
+            self.accessibility("Enter Password: ")
+            password = input().strip().casefold()
             if not all([username, first_name, last_name,middle_name,email,phone,password]):
                 print("[ERROR] Required fields cannot be blank.")
                 return
@@ -135,7 +144,7 @@ class user_page(User):
             return
 
         else:
-            print("Invalid option.")
+            self.accessibility("Invalid option.")
             return
 
     def userDelete(self,user):

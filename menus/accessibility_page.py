@@ -126,7 +126,13 @@ class accessibility_page:
             self.translator = translate()
 
             self.language = input(
-                "Choose language (en, ar, es, it, de, fr, yo, ha): "
+                """Choose language
+                (en for english,
+                ar for arabic,
+                es for spanish,
+                it for italian,
+                de for german,
+                fr for french): """
             ).strip().casefold() or "en"
 
             response = self.translator.translate(
@@ -155,13 +161,13 @@ class accessibility_page:
 
         response = self.translator.translate(text, self.language)
         if response["status"]:
-            text = response["trans_text"]
+            message = response["trans_text"]
+            print(message)
         else:
             print(response["message"])
 
-        print(text)
         if self.tts in ("yes", "y"):
-            pyttsx3.speak(text)
+            pyttsx3.speak(message)
 
     def get_menu_option(self):
         if self.voice_input not in ("yes", "y"):
