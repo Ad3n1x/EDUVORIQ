@@ -212,3 +212,9 @@ class accessibility_page:
         except Exception as error:
             print(f"Voice input failed: {error}")
             return input("Please enter your option using the keyboard: ").strip()
+
+    def share_accessibility(self, page):
+        for name in ("translator", "language", "tts", "voice_input", "accessibility_setup", "stt"):
+            if hasattr(self, name):
+                setattr(page, name, getattr(self, name))
+        return page

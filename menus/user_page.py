@@ -1,9 +1,10 @@
 from database import connect
 from modules import User
 from menus.accessibility_page import accessibility_page
+
 conn = connect()
 
-class user_page(User,accessibility_page):
+class user_page(User, accessibility_page):
     def userUpdate(self,user):
 
         self.accessibility("""
@@ -19,109 +20,115 @@ class user_page(User,accessibility_page):
 
         """)
 
-        option = input("Enter your option: ").strip()
+        self.accessibility("Enter your option: ")
+        option = self.get_menu_option()
 
         if option == "1":
             self.accessibility("Enter the new username: ")
-            value = input().strip().casefold()
+            value = input()
             response = super().updateUser(
                 user,
                 username=value
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "2":
             self.accessibility("Enter new first name: ")
-            value = input().casefold().strip()
+            value = input()
             response = super().updateUser(
                 user,
                 first_name=value
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "3":
             self.accessibility("Enter new last name: ")
-            value = input().casefold().strip()
+            value = input()
+
             response = super().updateUser(
                 user,
                 last_name=value
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "4":
             self.accessibility("Enter new middle name: ")
-            value = input().casefold().strip()
+            value = input()
+
             response = super().updateUser(
                 user,
                 middle_name=value
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "5":
             self.accessibility("Enter new email: ")
-            value = input().casefold().strip()
+            value = input()
+
             response = super().updateUser(
                 user,
                 email=value
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "6":
             self.accessibility("Enter new phone: ")
-            value = input().strip().casefold()
+            value = input()
+
             response = super().updateUser(
                 user,
                 phone=value
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "7":
             self.accessibility("Enter new password: ")
-            value = input().strip().casefold()
+            value = input()
+
             response = super().updateUser(
                 user,
                 password=value
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "8":
-            self.accessibility("new username: ")
-            username = input().strip().casefold()
+            self.accessibility("Enter new username: ")
+            username = input()
             self.accessibility("Enter new firstname: ")
-            first_name = input().strip().casefold()
+            first_name = input()
             self.accessibility("Enter new lastname: ")
-            last_name = input().strip().casefold()
+            last_name = input()
             self.accessibility("Enter new middlename: ")
-            middle_name = input().strip().casefold()
+            middle_name = input()
             self.accessibility("Enter email: ")
-            email = input().strip().casefold()
+            email = input()
             self.accessibility("Enter new phone: ")
-            phone = input().strip().casefold()
+            phone = input()
             self.accessibility("Enter Password: ")
-            password = input().strip().casefold()
+            password = input()
             if not all([username, first_name, last_name,middle_name,email,phone,password]):
-                print("[ERROR] Required fields cannot be blank.")
+                self.accessibility("[ERROR] Required fields cannot be blank.")
                 return
 
             response = super().updateUser(
@@ -135,9 +142,9 @@ class user_page(User,accessibility_page):
                 password = password
             )
             if response["status"]:
-                print(response["message"])
+                self.accessibility(response["message"])
                 self.user_page(user)
-            print(response["message"])
+            self.accessibility(response["message"])
             self.userUpdate(user)
 
         elif option == "0":
@@ -150,36 +157,48 @@ class user_page(User,accessibility_page):
     def userDelete(self,user):
         response = self.deleteUser(user)
         if response["status"]:
-            print(response["message"])
+            self.accessibility(response["message"])
             self.user_page(user)
-        print(response["message"])
+        self.accessibility(response["message"])
         self.userDelete(user)
 
     def Registration(self,user):
-        print("\n========== SCHOOL REGISTRATION ==========")
-        print("1. Register as Student")
-        print("2. Register as Parent")
+        self.accessibility("\n========== SCHOOL REGISTRATION ==========")
+        self.accessibility("1. Register as Student")
+        self.accessibility("2. Register as Parent")
 
-        choice = input("\nSelect registration type: ")
+        self.accessibility("\nSelect registration type: ")
+        choice = self.get_menu_option()
 
         if choice == "1":
-            print("\n========== STUDENT REGISTRATION ==========")
+            self.accessibility("\n========== STUDENT REGISTRATION ==========")
 
-            school_email = input("School Email: ")
-            Password = input("Password: ")
+            self.accessibility("School Email: ")
+            school_email = input()
+            self.accessibility("Password: ")
+            Password = input()
 
-            print("\n---------- STUDENT INFORMATION ----------")
-            first_name = input("First Name: ")
-            last_name = input("Last Name: ")
-            middle_name = input("Middle Name: ")
-            gender = input("Gender: ")
-            date_of_birth = input("Date of Birth (YYYY-MM-DD): ")
-            email = input("Student Email: ")
-            phone = input("Phone Number: ")
-            address = input("Address: ")
+            self.accessibility("\n---------- STUDENT INFORMATION ----------")
+            self.accessibility("First Name: ")
+            first_name = input()
+            self.accessibility("Last Name: ")
+            last_name = input()
+            self.accessibility("Middle Name: ")
+            middle_name = input()
+            self.accessibility("Gender: ")
+            gender = input()
+            self.accessibility("Date of Birth (YYYY-MM-DD): ")
+            date_of_birth = input()
+            self.accessibility("Student Email: ")
+            email = input()
+            self.accessibility("Phone Number: ")
+            phone = input()
+            self.accessibility("Address: ")
+            address = input()
 
-            print("\n---------- PARENT INFORMATION ----------")
-            parent_email = input("Parent Email: ")
+            self.accessibility("\n---------- PARENT INFORMATION ----------")
+            self.accessibility("Parent Email: ")
+            parent_email = input()
 
 
             response = self.registerSchoolUser(
@@ -190,26 +209,34 @@ class user_page(User,accessibility_page):
             )
 
             if response["status"]:
-                print("\n[SUCCESS]", response["message"])
-                print("Admission Number:", response["admission_number"])
+                self.accessibility(f"\n[SUCCESS] {response['message']}")
+                self.accessibility(f"Admission Number: {response['admission_number']}")
             else:
-                print("\n[ERROR]", response["message"])
+                self.accessibility(f"\n[ERROR] {response['message']}")
 
             return response
 
         elif choice == "2":
-            print("\n========== PARENT REGISTRATION ==========")
+            self.accessibility("\n========== PARENT REGISTRATION ==========")
 
-            school_email = input("School Email: ")
-            Password = input("Password: ")
+            self.accessibility("School Email: ")
+            school_email = input()
+            self.accessibility("Password: ")
+            Password = input()
 
-            print("\n---------- PARENT INFORMATION ----------")
-            first_name = input("First Name: ")
-            last_name = input("Last Name: ")
-            email = input("Parent Email: ")
-            phone = input("Phone Number: ")
-            address = input("Address: ")
-            occupation = input("Occupation: ")
+            self.accessibility("\n---------- PARENT INFORMATION ----------")
+            self.accessibility("First Name: ")
+            first_name = input()
+            self.accessibility("Last Name: ")
+            last_name = input()
+            self.accessibility("Parent Email: ")
+            email = input()
+            self.accessibility("Phone Number: ")
+            phone = input()
+            self.accessibility("Address: ")
+            address = input()
+            self.accessibility("Occupation: ")
+            occupation = input()
 
             response = self.registerSchoolParent(
                 user, school_email, Password,
@@ -217,9 +244,9 @@ class user_page(User,accessibility_page):
             )
 
             if response["status"]:
-                print("\n[SUCCESS]", response["message"])
+                self.accessibility(f"\n[SUCCESS] {response['message']}")
             else:
-                print("\n[ERROR]", response["message"])
+                self.accessibility(f"\n[ERROR] {response['message']}")
 
             return response
 
@@ -230,17 +257,19 @@ class user_page(User,accessibility_page):
             }
 
     def schoolUserLogin(self,user):
-        school_email = input("Enter school email: ")
-        password = input("Enter school password: ")
+        self.accessibility("Enter school email: ")
+        school_email = input()
+        self.accessibility("Enter school password: ")
+        password = input()
         response = self.loginSchoolUser(user,school_email,password)
         if response["status"]:
-            print(response["message"])
+            self.accessibility(response["message"])
             return response
-        print(response["message"])
+        self.accessibility(response["message"])
         return response
 
     def user_page(self,user):
-        print("""
+        self.accessibility("""
               1.Register
               2.Login
               3.School Management
@@ -248,14 +277,15 @@ class user_page(User,accessibility_page):
               5.Delete User Account
               0.Logout
               """)
-        option = input("Enter option: ")
+        self.accessibility("Enter option: ")
+        option = self.get_menu_option()
         if option == "1":
             self.Registration(user)
         elif option == "2":
             self.schoolUserLogin(user)
         elif option == "3":
             from menus.school_page import school_page
-            school = school_page()
+            school = self.share_accessibility(school_page())
             school.school_menu(user)
         elif option == "4":
             self.userUpdate(user)
@@ -263,6 +293,6 @@ class user_page(User,accessibility_page):
             self.userDelete(user)
         elif option == "0":
             from menus.main_page import main_menu
-            main = main_menu()
+            main = self.share_accessibility(main_menu())
             main.main_menu()
 

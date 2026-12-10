@@ -49,7 +49,7 @@ class main_menu(User, accessibility_page):
         if login["status"]:
             user = login["user"]
             from menus.user_page import user_page
-            page = user_page()
+            page = self.share_accessibility(user_page())
             page.user_page(user)
         else:
             self.LoginUser()
