@@ -169,6 +169,30 @@ class accessibility_page:
         if self.tts in ("yes", "y"):
             pyttsx3.speak(message)
 
+    def get_accessible_input(self):
+        """Read a text field from speech when voice input is enabled."""
+        if getattr(self, "voice_input", "no") not in ("yes", "y"):
+            return input().strip()
+
+        from modules.accessibility import speech_to_text
+
+        if getattr(self, "stt", None) is None:
+            self.stt = speech_to_text()
+
+        try:
+            spoken_text, _detected_language = self.stt.speech_to_text()
+            if isinstance(spoken_text, (list, tuple)):
+                spoken_text = " ".join(str(part) for part in spoken_text)
+            value = str(spoken_text).strip()
+            if not value:
+                print("No speech was recognized. Please try again.")
+                return self.get_accessible_input()
+            print(f"You said: {value}")
+            return value
+        except Exception as error:
+            print(f"Voice input failed: {error}")
+            return input("Please type your response: ").strip()
+
     def get_menu_option(self):
         if self.voice_input not in ("yes", "y"):
             return input().strip()
