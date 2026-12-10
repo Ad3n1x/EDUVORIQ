@@ -8,13 +8,13 @@ class school_page(User, accessibility_page):
     def Schoolregister(self, user):
         self.accessibility("Register School")
         self.accessibility("Enter School Name: ")
-        school_name = input()
+        school_name = self.get_accessible_input()
         self.accessibility("Enter School Email: ")
-        school_email = input()
+        school_email = self.get_accessible_input()
         self.accessibility("Enter School Phone: ")
-        school_phone = input()
+        school_phone = self.get_accessible_input()
         self.accessibility("Enter School Address: ")
-        school_address = input()
+        school_address = self.get_accessible_input()
         self.accessibility("Enter User Password: ")
         password = input()
 
@@ -60,33 +60,33 @@ class school_page(User, accessibility_page):
 
         if option == "1":
             self.accessibility("Enter the new school name: ")
-            value = input()
+            value = self.get_accessible_input()
             response = self.updateSchool(school_name=value)
 
         elif option == "2":
             self.accessibility("Enter new school email: ")
-            value = input()
+            value = self.get_accessible_input()
             response = self.updateSchool(email=value)
 
         elif option == "3":
             self.accessibility("Enter new school phone: ")
-            value = input()
+            value = self.get_accessible_input()
             response = self.updateSchool(phone=value)
 
         elif option == "4":
             self.accessibility("Enter new school address: ")
-            value = input()
+            value = self.get_accessible_input()
             response = self.updateSchool(address=value)
 
         elif option == "8":
             self.accessibility("Enter new school name: ")
-            school_name = input()
+            school_name = self.get_accessible_input()
             self.accessibility("Enter new school email: ")
-            school_email = input()
+            school_email = self.get_accessible_input()
             self.accessibility("Enter new school phone: ")
-            school_phone = input()
+            school_phone = self.get_accessible_input()
             self.accessibility("Enter new school address: ")
-            school_address = input()
+            school_address = self.get_accessible_input()
 
             if not all([school_name, school_email, school_phone, school_address]):
                 self.accessibility("[ERROR] Required fields cannot be blank.")
@@ -115,7 +115,7 @@ class school_page(User, accessibility_page):
 
     def DeleteSchool(self):
         self.accessibility("Enter the school email: ")
-        school_email = input()
+        school_email = self.get_accessible_input()
         result = self.deleteSchool(school_email)
 
         self.accessibility(result["message"])
