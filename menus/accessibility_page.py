@@ -185,8 +185,8 @@ class accessibility_page:
                 spoken_text = " ".join(str(part) for part in spoken_text)
             value = str(spoken_text).strip()
             if not value:
-                print("No speech was recognized. Please try again.")
-                return self.get_accessible_input()
+                print("No speech was recognized.")
+                return input("Please type your response: ").strip()
             print(f"You said: {value}")
             return value
         except Exception as error:
