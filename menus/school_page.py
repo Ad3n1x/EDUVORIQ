@@ -55,37 +55,37 @@ class school_page(User, accessibility_page):
         0. Back
         """)
 
-        self.accessibility("Enter your option: ").strip()
-        option = input()
+        self.accessibility("Enter your option: ")
+        option = self.get_menu_option()
 
         if option == "1":
-            self.accessibility("Enter the new school name: ").strip()
+            self.accessibility("Enter the new school name: ")
             value = input()
             response = self.updateSchool(school_name=value)
 
         elif option == "2":
-            self.accessibility("Enter new school email: ").strip()
+            self.accessibility("Enter new school email: ")
             value = input()
             response = self.updateSchool(email=value)
 
         elif option == "3":
-            self.accessibility("Enter new school phone: ").strip()
+            self.accessibility("Enter new school phone: ")
             value = input()
             response = self.updateSchool(phone=value)
 
         elif option == "4":
-            self.accessibility("Enter new school address: ").strip()
+            self.accessibility("Enter new school address: ")
             value = input()
             response = self.updateSchool(address=value)
 
         elif option == "8":
-            self.accessibility("Enter new school name: ").strip()
+            self.accessibility("Enter new school name: ")
             school_name = input()
-            self.accessibility("Enter new school email: ").strip()
+            self.accessibility("Enter new school email: ")
             school_email = input()
-            self.accessibility("Enter new school phone: ").strip()
+            self.accessibility("Enter new school phone: ")
             school_phone = input()
-            self.accessibility("Enter new school address: ").strip()
+            self.accessibility("Enter new school address: ")
             school_address = input()
 
             if not all([school_name, school_email, school_phone, school_address]):
@@ -126,7 +126,7 @@ class school_page(User, accessibility_page):
         self.DeleteSchool()
 
     def school_menu(self, user):
-        print("""
+        self.accessibility("""
         ========================================
                  EDUVORIQ
         ========================================
@@ -139,7 +139,7 @@ class school_page(User, accessibility_page):
         """)
 
         self.accessibility("Enter your option: ")
-        option = input()
+        option = self.get_menu_option()
 
         if option == "1":
             self.Schoolregister(user)
