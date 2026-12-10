@@ -20,11 +20,11 @@ class user_page(User, accessibility_page):
 
         """)
 
-        self.accessibility("Enter your option: ").strip()
+        self.accessibility("Enter your option: ")
         option = self.get_menu_option()
 
         if option == "1":
-            self.accessibility("Enter the new username: ").strip()
+            self.accessibility("Enter the new username: ")
             value = input()
             response = super().updateUser(
                 user,
@@ -36,7 +36,7 @@ class user_page(User, accessibility_page):
             self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "2":
-            self.accessibility("Enter new first name: ").strip()
+            self.accessibility("Enter new first name: ")
             value = input()
             response = super().updateUser(
                 user,
@@ -48,7 +48,7 @@ class user_page(User, accessibility_page):
             self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "3":
-            self.accessibility("Enter new last name: ").strip()
+            self.accessibility("Enter new last name: ")
             value = input()
 
             response = super().updateUser(
@@ -61,7 +61,7 @@ class user_page(User, accessibility_page):
             self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "4":
-            self.accessibility("Enter new middle name: ").strip()
+            self.accessibility("Enter new middle name: ")
             value = input()
 
             response = super().updateUser(
@@ -74,7 +74,7 @@ class user_page(User, accessibility_page):
             self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "5":
-            self.accessibility("Enter new email: ").strip()
+            self.accessibility("Enter new email: ")
             value = input()
 
             response = super().updateUser(
@@ -87,7 +87,7 @@ class user_page(User, accessibility_page):
             self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "6":
-            self.accessibility("Enter new phone: ").strip()
+            self.accessibility("Enter new phone: ")
             value = input()
 
             response = super().updateUser(
@@ -100,7 +100,7 @@ class user_page(User, accessibility_page):
             self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "7":
-            self.accessibility("Enter new password: ").strip()
+            self.accessibility("Enter new password: ")
             value = input()
 
             response = super().updateUser(
@@ -113,13 +113,13 @@ class user_page(User, accessibility_page):
             self.accessibility(response["message"])
             self.userUpdate(user)
         elif option == "8":
-            self.accessibility("Enter new username: ").strip()
+            self.accessibility("Enter new username: ")
             username = input()
-            self.accessibility("Enter new firstname: ").strip()
+            self.accessibility("Enter new firstname: ")
             first_name = input()
-            self.accessibility("Enter new lastname: ").strip()
+            self.accessibility("Enter new lastname: ")
             last_name = input()
-            self.accessibility("Enter new middlename: ").strip()
+            self.accessibility("Enter new middlename: ")
             middle_name = input()
             self.accessibility("Enter email: ")
             email = input()
@@ -269,7 +269,7 @@ class user_page(User, accessibility_page):
         return response
 
     def user_page(self,user):
-        print("""
+        self.accessibility("""
               1.Register
               2.Login
               3.School Management
