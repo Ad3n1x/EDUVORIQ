@@ -46,7 +46,7 @@ class school_page(User, accessibility_page):
         return result
 
     def SchoolUpdate(self):
-        print("""
+        self.accessibility("""
         1. School name
         2. School Email
         3. School Phone
