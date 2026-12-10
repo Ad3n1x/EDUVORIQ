@@ -25,7 +25,7 @@ class user_page(User, accessibility_page):
 
         if option == "1":
             self.accessibility("Enter the new username: ")
-            value = input()
+            value = self.get_accessible_input()
             response = super().updateUser(
                 user,
                 username=value
@@ -37,7 +37,7 @@ class user_page(User, accessibility_page):
             self.userUpdate(user)
         elif option == "2":
             self.accessibility("Enter new first name: ")
-            value = input()
+            value = self.get_accessible_input()
             response = super().updateUser(
                 user,
                 first_name=value
@@ -49,7 +49,7 @@ class user_page(User, accessibility_page):
             self.userUpdate(user)
         elif option == "3":
             self.accessibility("Enter new last name: ")
-            value = input()
+            value = self.get_accessible_input()
 
             response = super().updateUser(
                 user,
@@ -62,7 +62,7 @@ class user_page(User, accessibility_page):
             self.userUpdate(user)
         elif option == "4":
             self.accessibility("Enter new middle name: ")
-            value = input()
+            value = self.get_accessible_input()
 
             response = super().updateUser(
                 user,
@@ -75,7 +75,7 @@ class user_page(User, accessibility_page):
             self.userUpdate(user)
         elif option == "5":
             self.accessibility("Enter new email: ")
-            value = input()
+            value = self.get_accessible_input()
 
             response = super().updateUser(
                 user,
@@ -88,7 +88,7 @@ class user_page(User, accessibility_page):
             self.userUpdate(user)
         elif option == "6":
             self.accessibility("Enter new phone: ")
-            value = input()
+            value = self.get_accessible_input()
 
             response = super().updateUser(
                 user,
@@ -114,17 +114,17 @@ class user_page(User, accessibility_page):
             self.userUpdate(user)
         elif option == "8":
             self.accessibility("Enter new username: ")
-            username = input()
+            username = self.get_accessible_input()
             self.accessibility("Enter new firstname: ")
-            first_name = input()
+            first_name = self.get_accessible_input()
             self.accessibility("Enter new lastname: ")
-            last_name = input()
+            last_name = self.get_accessible_input()
             self.accessibility("Enter new middlename: ")
-            middle_name = input()
+            middle_name = self.get_accessible_input()
             self.accessibility("Enter email: ")
-            email = input()
+            email = self.get_accessible_input()
             self.accessibility("Enter new phone: ")
-            phone = input()
+            phone = self.get_accessible_input()
             self.accessibility("Enter Password: ")
             password = input()
             if not all([username, first_name, last_name,middle_name,email,phone,password]):
@@ -174,31 +174,31 @@ class user_page(User, accessibility_page):
             self.accessibility("\n========== STUDENT REGISTRATION ==========")
 
             self.accessibility("School Email: ")
-            school_email = input()
+            school_email = self.get_accessible_input()
             self.accessibility("Password: ")
             Password = input()
 
             self.accessibility("\n---------- STUDENT INFORMATION ----------")
             self.accessibility("First Name: ")
-            first_name = input()
+            first_name = self.get_accessible_input()
             self.accessibility("Last Name: ")
-            last_name = input()
+            last_name = self.get_accessible_input()
             self.accessibility("Middle Name: ")
-            middle_name = input()
+            middle_name = self.get_accessible_input()
             self.accessibility("Gender: ")
-            gender = input()
+            gender = self.get_accessible_input()
             self.accessibility("Date of Birth (YYYY-MM-DD): ")
-            date_of_birth = input()
+            date_of_birth = self.get_accessible_input()
             self.accessibility("Student Email: ")
-            email = input()
+            email = self.get_accessible_input()
             self.accessibility("Phone Number: ")
-            phone = input()
+            phone = self.get_accessible_input()
             self.accessibility("Address: ")
-            address = input()
+            address = self.get_accessible_input()
 
             self.accessibility("\n---------- PARENT INFORMATION ----------")
             self.accessibility("Parent Email: ")
-            parent_email = input()
+            parent_email = self.get_accessible_input()
 
 
             response = self.registerSchoolUser(
@@ -220,23 +220,23 @@ class user_page(User, accessibility_page):
             self.accessibility("\n========== PARENT REGISTRATION ==========")
 
             self.accessibility("School Email: ")
-            school_email = input()
+            school_email = self.get_accessible_input()
             self.accessibility("Password: ")
             Password = input()
 
             self.accessibility("\n---------- PARENT INFORMATION ----------")
             self.accessibility("First Name: ")
-            first_name = input()
+            first_name = self.get_accessible_input()
             self.accessibility("Last Name: ")
-            last_name = input()
+            last_name = self.get_accessible_input()
             self.accessibility("Parent Email: ")
-            email = input()
+            email = self.get_accessible_input()
             self.accessibility("Phone Number: ")
-            phone = input()
+            phone = self.get_accessible_input()
             self.accessibility("Address: ")
-            address = input()
+            address = self.get_accessible_input()
             self.accessibility("Occupation: ")
-            occupation = input()
+            occupation = self.get_accessible_input()
 
             response = self.registerSchoolParent(
                 user, school_email, Password,
@@ -258,7 +258,7 @@ class user_page(User, accessibility_page):
 
     def schoolUserLogin(self,user):
         self.accessibility("Enter school email: ")
-        school_email = input()
+        school_email = self.get_accessible_input()
         self.accessibility("Enter school password: ")
         password = input()
         response = self.loginSchoolUser(user,school_email,password)
