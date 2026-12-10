@@ -7,7 +7,7 @@ conn = connect()
 class user_page(User, accessibility_page):
     def userUpdate(self,user):
 
-        print("""
+        self.accessibility("""
         1. Username
         2. Firstname
         3. Lastname
