@@ -5,25 +5,25 @@ from menus.accessibility_page import accessibility_page
 class main_menu(User, accessibility_page):
     def createUser(self):
         self.accessibility("Enter username: ")
-        username = input()
+        username = self.get_accessible_input()
 
         self.accessibility("Enter email: ")
-        email = input()
+        email = self.get_accessible_input()
 
         self.accessibility("Enter password: ")
         password = input()
 
         self.accessibility("Enter First Name: ")
-        first_name = input()
+        first_name = self.get_accessible_input()
 
         self.accessibility("Enter last name: ")
-        last_name = input()
+        last_name = self.get_accessible_input()
 
         self.accessibility("Enter middle name: ")
-        middle_name = input()
+        middle_name = self.get_accessible_input()
 
         self.accessibility("Enter phone: ")
-        phone = input()
+        phone = self.get_accessible_input()
 
         create = self.registerUser(
             username, first_name, last_name,
@@ -37,7 +37,7 @@ class main_menu(User, accessibility_page):
 
     def LoginUser(self):
         self.accessibility("Enter your email: ")
-        email = input()
+        email = self.get_accessible_input()
 
         self.accessibility("Enter your password: ")
         password = input()
