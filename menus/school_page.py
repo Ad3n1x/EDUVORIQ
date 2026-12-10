@@ -1,16 +1,22 @@
 from modules import User
 from database import connect
+from menus.accessibility_page import accessibility_page
 
 conn = connect()
 
-class school_page(User):
+class school_page(User, accessibility_page):
     def Schoolregister(self, user):
-        print("Register School")
-        school_name = input("Enter School Name: ")
-        school_email = input("Enter School Email: ")
-        school_phone = input("Enter School Phone: ")
-        school_address = input("Enter School Address: ")
-        password = input("Enter User Password: ")
+        self.accessibility("Register School")
+        self.accessibility("Enter School Name: ")
+        school_name = input()
+        self.accessibility("Enter School Email: ")
+        school_email = input()
+        self.accessibility("Enter School Phone: ")
+        school_phone = input()
+        self.accessibility("Enter School Address: ")
+        school_address = input()
+        self.accessibility("Enter User Password: ")
+        password = input()
 
         password_valid = self.password_validation(password)
         if not password_valid:
@@ -24,18 +30,18 @@ class school_page(User):
         )
 
         if not result["status"]:
-            print(result["message"])
+            self.accessibility(result["message"])
             return result
 
         result = self.createSchoolAdministrator(user, school_email, password)
 
         if result["status"]:
-            print(result["message"])
+            self.accessibility(result["message"])
             from menus.user_page import user_page
-            user_menu = user_page()
+            user_menu = self.share_accessibility(user_page())
             user_menu.user_page(user)
         else:
-            print(result["message"])
+            self.accessibility(result["message"])
 
         return result
 
@@ -49,32 +55,41 @@ class school_page(User):
         0. Back
         """)
 
-        option = input("Enter your option: ").strip()
+        self.accessibility("Enter your option: ").strip()
+        option = input()
 
         if option == "1":
-            value = input("Enter the new school name: ").strip()
+            self.accessibility("Enter the new school name: ").strip()
+            value = input()
             response = self.updateSchool(school_name=value)
 
         elif option == "2":
-            value = input("Enter new school email: ").strip()
+            self.accessibility("Enter new school email: ").strip()
+            value = input()
             response = self.updateSchool(email=value)
 
         elif option == "3":
-            value = input("Enter new school phone: ").strip()
+            self.accessibility("Enter new school phone: ").strip()
+            value = input()
             response = self.updateSchool(phone=value)
 
         elif option == "4":
-            value = input("Enter new school address: ").strip()
+            self.accessibility("Enter new school address: ").strip()
+            value = input()
             response = self.updateSchool(address=value)
 
         elif option == "8":
-            school_name = input("Enter new school name: ").strip()
-            school_email = input("Enter new school email: ").strip()
-            school_phone = input("Enter new school phone: ").strip()
-            school_address = input("Enter new school address: ").strip()
+            self.accessibility("Enter new school name: ").strip()
+            school_name = input()
+            self.accessibility("Enter new school email: ").strip()
+            school_email = input()
+            self.accessibility("Enter new school phone: ").strip()
+            school_phone = input()
+            self.accessibility("Enter new school address: ").strip()
+            school_address = input()
 
             if not all([school_name, school_email, school_phone, school_address]):
-                print("[ERROR] Required fields cannot be blank.")
+                self.accessibility("[ERROR] Required fields cannot be blank.")
                 return
 
             response = self.updateSchool(
@@ -88,10 +103,10 @@ class school_page(User):
             return
 
         else:
-            print("Invalid option.")
+            self.accessibility("Invalid option.")
             return
 
-        print(response["message"])
+        self.accessibility(response["message"])
 
         if response["status"]:
             self.school_menu(user=None)
@@ -99,10 +114,11 @@ class school_page(User):
             self.SchoolUpdate()
 
     def DeleteSchool(self):
-        school_email = input("Enter the school email: ")
+        self.accessibility("Enter the school email: ")
+        school_email = input()
         result = self.deleteSchool(school_email)
 
-        print(result["message"])
+        self.accessibility(result["message"])
 
         if result["status"]:
             return
@@ -122,7 +138,8 @@ class school_page(User):
         ========================================
         """)
 
-        option = input("Enter your option: ")
+        self.accessibility("Enter your option: ")
+        option = input()
 
         if option == "1":
             self.Schoolregister(user)
@@ -134,9 +151,9 @@ class school_page(User):
             self.DeleteSchool()
 
         elif option == "4":
-            print("About System")
+            self.accessibility("About System")
 
         elif option == "0":
             from menus.user_page import user_page
-            user_menu = user_page()
+            user_menu = self.share_accessibility(user_page())
             user_menu.user_page(user)
