@@ -132,9 +132,7 @@ class accessibility_page:
                 es for spanish,
                 it for italian,
                 de for german,
-                fr for french,
-                yo for yoruba,
-                ha for hausa): """
+                fr for french): """
             ).strip().casefold() or "en"
 
             response = self.translator.translate(
