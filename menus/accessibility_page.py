@@ -119,6 +119,16 @@ class accessibility_page:
         text = re.sub(r"[^\w\s]", " ", text)
         return " ".join(text.split())
 
+    def localized_message(self, text):
+        """Return an accessibility message in the selected interface language."""
+        translator = getattr(self, "translator", None)
+        language = getattr(self, "language", "en")
+        if translator and language != "en":
+            response = translator.translate(text, language)
+            if response["status"]:
+                return response["trans_text"]
+        return text
+
     def accessibility(self, text):
         from modules.accessibility import translate
 
@@ -138,11 +148,11 @@ class accessibility_page:
             ).strip().casefold() or "en"
 
             if self.language in ("yo", "ha"):
-                print(
+                print(self.localized_message(
                     "Yoruba and Hausa voice input can be attempted with Whisper, "
                     "but Argos Translate does not provide text translation for them. "
                     "Using English for translated text."
-                )
+                ))
                 self.language = "en"
 
             response = self.translator.translate(
@@ -168,10 +178,10 @@ class accessibility_page:
             self.voice_input = input().strip().casefold()
 
             if self.voice_input in ("yes", "y"):
-                print(
+                print(self.localized_message(
                     "Voice input uses Whisper language detection. "
                     "You can try Yoruba or Hausa; recognition accuracy may vary."
-                )
+                ))
 
             self.accessibility_setup = True
 
@@ -180,10 +190,10 @@ class accessibility_page:
         if response["status"]:
             message = response["trans_text"]
         else:
-            print(
+            print(self.localized_message(
                 f"Translation unavailable for '{self.language}'. "
                 "Showing the original text instead."
-            )
+            ))
         print(message)
 
         if self.tts in ("yes", "y"):
@@ -205,13 +215,13 @@ class accessibility_page:
                 spoken_text = " ".join(str(part) for part in spoken_text)
             value = str(spoken_text).strip()
             if not value:
-                print("No speech was recognized.")
-                return input("Please type your response: ").strip()
-            print(f"You said: {value}")
+                print(self.localized_message("No speech was recognized."))
+                return input(self.localized_message("Please type your response: ")).strip()
+            print(f"{self.localized_message('You said:')} {value}")
             return value
         except Exception as error:
-            print(f"Voice input failed: {error}")
-            return input("Please type your response: ").strip()
+            print(self.localized_message(f"Voice input failed: {error}"))
+            return input(self.localized_message("Please type your response: ")).strip()
 
     def get_menu_option(self):
         if getattr(self, "voice_input", "no") not in ("yes", "y"):
@@ -229,7 +239,7 @@ class accessibility_page:
                 spoken_text = " ".join(str(part) for part in spoken_text)
 
             option = self.normalize_text(spoken_text)
-            print(f"You said: {spoken_text}")
+            print(f"{self.localized_message('You said:')} {spoken_text}")
 
             for prefix in ("option ", "number ", "numero ", "numéro "):
                 if option.startswith(prefix):
@@ -254,8 +264,8 @@ class accessibility_page:
             return option
 
         except Exception as error:
-            print(f"Voice input failed: {error}")
-            return input("Please enter your option using the keyboard: ").strip()
+            print(self.localized_message(f"Voice input failed: {error}"))
+            return input(self.localized_message("Please enter your option using the keyboard: ")).strip()
 
     def share_accessibility(self, page):
         for name in ("translator", "language", "tts", "voice_input", "accessibility_setup", "stt"):
