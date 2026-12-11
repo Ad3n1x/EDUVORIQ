@@ -124,7 +124,7 @@ class SchoolModule:
             actor_id = self.school_user.get("school_user_id")
             for actor_field in ("created_by_school_user_id", "recorded_by_school_user_id",
                                 "entered_by_school_user_id", "received_by_school_user_id",
-                                "assigned_by_school_user_id", "graded_by_school_user_id"):
+                                "assigned_by_school_user_id"):
                 if actor_field in available and actor_id and actor_field not in data:
                     data[actor_field] = actor_id
             for name, value in data.items():
