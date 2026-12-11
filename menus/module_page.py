@@ -49,7 +49,10 @@ class ModulePage(accessibility_page):
             if name == "school_id" or "auto_increment" in str(column.get("Extra", "")):
                 continue
             if name in ("created_at", "updated_at", "assigned_at", "recorded_at",
-                        "submitted_at", "graded_at", "entered_at", "created_at"):
+                        "submitted_at", "graded_at", "entered_at",
+                        "created_by_school_user_id", "recorded_by_school_user_id",
+                        "entered_by_school_user_id", "received_by_school_user_id",
+                        "assigned_by_school_user_id"):
                 continue
             required = column.get("Null") == "NO" and column.get("Default") is None
             prompt = name.replace("_", " ").title()
