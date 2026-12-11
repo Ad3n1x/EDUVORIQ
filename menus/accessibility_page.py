@@ -160,11 +160,12 @@ class accessibility_page:
             self.accessibility_setup = True
 
         response = self.translator.translate(text, self.language)
+        message = text
         if response["status"]:
             message = response["trans_text"]
-            print(message)
         else:
-            print(response["message"])
+            print(f"Translation unavailable: {response['message']}")
+        print(message)
 
         if self.tts in ("yes", "y"):
             pyttsx3.speak(message)
@@ -194,7 +195,7 @@ class accessibility_page:
             return input("Please type your response: ").strip()
 
     def get_menu_option(self):
-        if self.voice_input not in ("yes", "y"):
+        if getattr(self, "voice_input", "no") not in ("yes", "y"):
             return input().strip()
 
         from modules.accessibility import speech_to_text
