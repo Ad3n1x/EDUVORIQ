@@ -289,6 +289,7 @@ class user_page(User, accessibility_page):
             self.Registration(user)
         elif option == "2":
             self.schoolUserLogin(user)
+            self.user_page(user)
         elif option == "3":
             from menus.school_page import school_page
             school = self.share_accessibility(school_page())

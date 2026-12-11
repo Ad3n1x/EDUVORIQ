@@ -15,36 +15,30 @@ class School:
         else:
             return False
    
-    def registerSchool(self,school_name,password,email,phone,address,status):
+    def registerSchool(self, school_name, password, email, phone, address, status):
         try:
-            if not school_name or not password or not email or not phone or not address or not status:
-                return {
-                    "status" : False,
-                    "message" : "All fields are required"
-                }
-            email_valid = self.email_validation(email)
-            if not email_valid:
-                return {
-                    "status" : False,
-                    "message" : "Invalid email format"
-                }
-            query = "INSERT INTO schools VALUES(%s,%s,%s,%s,%s,%s)"
-            values = (school_name,password,email,phone,address,status)
-            self.mycursor.execute(query,values)
-            return {
-                "status" : True,
-                "message": "School registered successfully"
-            }
-        except Exception as e:
-            return {
-                "status": False,
-                "message" : str(e)
-            }
+            if not all([school_name, password, email, phone, address, status]):
+                return {"status": False, "message": "All fields are required"}
+            if not self.email_validation(email):
+                return {"status": False, "message": "Invalid email format"}
+            import uuid
+            school_code = "EDU-" + uuid.uuid4().hex[:8].upper()
+            query = """
+                INSERT INTO schools
+                (school_name, school_code, email, phone, address, status)
+                VALUES (%s, %s, %s, %s, %s, %s)
+            """
+            self.mycursor.execute(query, (school_name, school_code, email, phone, address, status))
+            self.conn.commit()
+            return {"status": True, "message": "School registered successfully"}
+        except Exception as error:
+            return {"status": False, "message": str(error)}
+
 
 
     def selectSchool(self,school_email):
         try:
-            query = "SELECT * FROM schools where school_email = %s"
+            query = "SELECT * FROM schools where email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
             return {
@@ -80,7 +74,7 @@ class School:
     
     def deleteSchool(self,school_email):
         try:
-            query = "DELETE FROM schools WHERE school_email = %s"
+            query = "DELETE FROM schools WHERE email = %s"
             values = (school_email,)
             self.mycursor.execute(query,values)
             return {

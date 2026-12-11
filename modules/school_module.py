@@ -12,6 +12,8 @@ class SchoolModule:
     ADMIN_ONLY = False
     READ_ONLY = False
     UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {}
+    TABLE_MANAGE_PERMISSIONS = {}
 
     def __init__(self, session=None):
         self.conn = connect()
@@ -65,6 +67,18 @@ class SchoolModule:
         )
         return self.cursor.fetchone() is not None
 
+    def has_table_permission(self, table, manage=False):
+        if self.role_name in ("student", "parent") and table in {
+            "attendance", "results", "fee_invoices", "payments", "submissions",
+            "quiz_attempts", "quiz_answers", "quiz_answer_options", "course_enrollments"
+        }:
+            return False
+        if manage:
+            code = self.TABLE_MANAGE_PERMISSIONS.get(table, self.MANAGE_PERMISSION)
+        else:
+            code = self.TABLE_VIEW_PERMISSIONS.get(table, self.VIEW_PERMISSION)
+        return self.has_permission(code, manage=manage)
+
     @staticmethod
     def _school_filter(columns):
         return any(column["Field"] == "school_id" for column in columns)
@@ -80,6 +94,12 @@ class SchoolModule:
             if scoped:
                 query += " WHERE school_id = %s"
                 values = (self.school_id,)
+            if table == "notifications":
+                school_user_id = self.school_user.get("school_user_id")
+                if not school_user_id:
+                    return {"status": False, "message": "School account context is missing.", "records": []}
+                query += " AND school_user_id = %s"
+                values += (school_user_id,)
             query += " ORDER BY " + self._identifier(self._primary_key(columns)) + " DESC LIMIT %s"
             self.cursor.execute(query, values + (int(limit),))
             return {"status": True, "message": "Records loaded.", "records": self.cursor.fetchall()}

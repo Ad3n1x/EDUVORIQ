@@ -6,6 +6,6 @@ class Reports(SchoolModule):
     TABLES = ()
     VIEW_PERMISSION = "results.view"
     MANAGE_PERMISSION = None
-    ADMIN_ONLY = False
+    ADMIN_ONLY = True
     READ_ONLY = True
     UNSUPPORTED_MESSAGE = None

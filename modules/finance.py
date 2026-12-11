@@ -9,3 +9,5 @@ class Finance(SchoolModule):
     ADMIN_ONLY = False
     READ_ONLY = False
     UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {"fee_invoices": "invoices.view", "payments": "payments.view"}
+    TABLE_MANAGE_PERMISSIONS = {"fee_invoices": "invoices.manage", "payments": "payments.manage"}

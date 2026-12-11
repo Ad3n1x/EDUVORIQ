@@ -127,6 +127,12 @@ class ModulePage(accessibility_page):
             table = self._choose_table()
             if table is None:
                 continue
+            if not self.module.has_table_permission(table):
+                self._say("You do not have permission to view this section.")
+                continue
+            if option != "1" and not self.module.has_table_permission(table, manage=True):
+                self._say("You do not have permission to change records in this section.")
+                continue
             if option == "1":
                 self._show_records(table)
             elif option == "2":

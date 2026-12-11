@@ -8,6 +8,7 @@ conn = connect()
 class User(School):
     def __init__(self):
         self.conn = connect()
+        self.mycursor = self.conn.cursor(dictionary=True)
 
     def email_validation(self, email):
         pattern = r"^[\w\.]+@[\w\.]+\.[\w]{2,}"
@@ -30,6 +31,18 @@ class User(School):
         else:
             return False
 
+
+    @staticmethod
+    def _verify_user_password(user, password):
+        stored_hash = (user or {}).get("password_hash")
+        if isinstance(stored_hash, str):
+            stored_hash = stored_hash.encode("utf-8")
+        if not isinstance(password, str) or not isinstance(stored_hash, (bytes, bytearray)):
+            return False
+        try:
+            return bcrypt.checkpw(password.encode("utf-8"), bytes(stored_hash))
+        except ValueError:
+            return False
 
     def registerUser(self,username,first_name,last_name,middle_name,email,phone,password):
         status = "active"
@@ -315,6 +328,8 @@ class User(School):
                     "status": False,
                     "message": "Invalid password format"
                 }
+            if not self._verify_user_password(user, Password):
+                return {"status": False, "message": "Enter your account password to continue"}
 
             from datetime import datetime
 
@@ -451,9 +466,9 @@ class User(School):
                 SELECT r.role_id, r.role_name
                 FROM user_roles ur
                 JOIN roles r ON ur.role_id = r.role_id
-                WHERE ur.school_user_id = %s
+                WHERE ur.school_id = %s AND ur.school_user_id = %s
             """
-            self.mycursor.execute(query, (school_user_id,))
+            self.mycursor.execute(query, (school_id, school_user_id))
             roles = self.mycursor.fetchall()
 
             if not roles:
@@ -507,6 +522,8 @@ class User(School):
             user_id = user["user_id"]
             if not self.password_validation(Password):
                 return {"status": False, "message": "Invalid password format"}
+            if not self._verify_user_password(user, Password):
+                return {"status": False, "message": "Enter your account password to continue"}
 
             query = "SELECT * FROM schools WHERE email = %s"
             values = (school_email,)
@@ -584,6 +601,8 @@ class User(School):
                         "status": False,
                         "message": "Invalid password format"
                     }
+                if not self._verify_user_password(user, Password):
+                    return {"status": False, "message": "Enter your account password to continue"}
 
                 query = """
                     INSERT INTO school_users

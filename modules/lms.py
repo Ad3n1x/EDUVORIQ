@@ -3,7 +3,7 @@ from .school_module import SchoolModule
 
 class Lms(SchoolModule):
     MODULE_NAME = "Learning Management"
-    TABLES = ("courses", "lessons", "assignments", "submissions", "quizzes")
+    TABLES = ("courses", "lessons", "assignments")
     VIEW_PERMISSION = "courses.view"
     MANAGE_PERMISSION = "courses.manage"
     ADMIN_ONLY = False
