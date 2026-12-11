@@ -267,6 +267,9 @@ class user_page(User, accessibility_page):
         )
         if response["status"]:
             self.accessibility(response["message"])
+            from menus.school_dashboard_page import school_dashboard_page
+            dashboard = self.share_accessibility(school_dashboard_page())
+            dashboard.school_dashboard(response)
             return response
         self.accessibility(response["message"])
         return response

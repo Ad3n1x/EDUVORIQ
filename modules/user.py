@@ -182,10 +182,10 @@ class User(School):
                     "message" : "User not found"
                 }
             query = """
-                INSERT INTO school_users (user_id, school_id, status, password_hash)
-                VALUES (%s, %s, %s, %s)
+                INSERT INTO school_users (user_id, school_id, status)
+                VALUES (%s, %s, %s)
             """
-            values = (user["user_id"], school["school_id"], "active", user["password_hash"])
+            values = (user["user_id"], school["school_id"], "active")
             self.mycursor.execute(query,values)
             return {
                 "status" : True,
@@ -350,17 +350,12 @@ class User(School):
                 }
             parent_id = parent["parent_id"]
 
-            password_hash = bcrypt.hashpw(
-                Password.encode(),
-                bcrypt.gensalt()
-            ).decode()
-
             query = """
                 INSERT INTO school_users
-                (school_id,user_id,status,password_hash)
-                VALUES (%s,%s,%s,%s)
+                (school_id,user_id,status)
+                VALUES (%s,%s,%s)
             """
-            values = (school_id,user_id,status,password_hash)
+            values = (school_id,user_id,status)
             self.mycursor.execute(query,values)
 
             school_user_id = self.mycursor.lastrowid
@@ -389,10 +384,10 @@ class User(School):
 
             query = """
                 INSERT INTO student_parents
-                (student_id,parent_id)
-                VALUES (%s,%s)
+                (school_id,student_id,parent_id,relationship,is_primary)
+                VALUES (%s,%s,%s,%s,%s)
             """
-            values = (student_id,parent_id)
+            values = (school_id,student_id,parent_id,"Parent",1)
             self.mycursor.execute(query,values)
 
             role_id = 5
@@ -428,7 +423,12 @@ class User(School):
             school_id = school["school_id"]
             user_id = user["user_id"]
 
-            query = "SELECT * FROM school_users WHERE school_id = %s AND user_id = %s"
+            query = """
+                SELECT su.*, u.password_hash
+                FROM school_users su
+                JOIN users u ON u.user_id = su.user_id
+                WHERE su.school_id = %s AND su.user_id = %s
+            """
             self.mycursor.execute(query, (school_id, user_id))
             school_users = self.mycursor.fetchone()
 
@@ -516,13 +516,12 @@ class User(School):
                 return {"status": False, "message": "School not found"}
 
             school_id = school["school_id"]
-            password_hash = bcrypt.hashpw(Password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
             query = """
                 INSERT INTO school_users
-                (school_id,user_id,status,password_hash)
-                VALUES (%s,%s,%s,%s)
+                (school_id,user_id,status)
+                VALUES (%s,%s,%s)
             """
-            values = (school_id,user_id,"active",password_hash)
+            values = (school_id,user_id,"active")
             self.mycursor.execute(query,values)
             school_user_id = self.mycursor.lastrowid
 
@@ -586,17 +585,12 @@ class User(School):
                         "message": "Invalid password format"
                     }
 
-                password_hash = bcrypt.hashpw(
-                    Password.encode(),
-                    bcrypt.gensalt()
-                ).decode()
-
                 query = """
                     INSERT INTO school_users
-                    (school_id,user_id,status,password_hash)
-                    VALUES (%s,%s,%s,%s)
+                    (school_id,user_id,status)
+                    VALUES (%s,%s,%s)
                 """
-                values = (school_id,user_id,status,password_hash)
+                values = (school_id,user_id,status)
                 self.mycursor.execute(query,values)
 
                 query = """
