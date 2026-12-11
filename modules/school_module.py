@@ -69,8 +69,9 @@ class SchoolModule:
 
     def has_table_permission(self, table, manage=False):
         if self.role_name in ("student", "parent") and table in {
-            "attendance", "results", "fee_invoices", "payments", "submissions",
-            "quiz_attempts", "quiz_answers", "quiz_answer_options", "course_enrollments"
+            "students", "enrollments", "attendance", "results", "fee_invoices",
+            "payments", "submissions", "quiz_attempts", "quiz_answers",
+            "quiz_answer_options", "course_enrollments"
         }:
             return False
         if manage:
