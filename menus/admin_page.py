@@ -7,7 +7,7 @@ class admin_page(accessibility_page):
     def admin_menu(self, session):
         school = session.get("school", {})
         role = session.get("active_role", {})
-        self.accessibility("\\n========== EDUVORIQ ADMINISTRATION ==========")
+        self.accessibility("\n========== EDUVORIQ ADMINISTRATION ==========")
         self.accessibility(f"School: {school.get('school_name', 'Current school')}")
         self.accessibility(f"Signed in as: {role.get('role_name', 'Administrator')}")
         self.accessibility("1. Open school workspace")

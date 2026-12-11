@@ -103,6 +103,9 @@ class SchoolModule:
                     return {"status": False, "message": "School account context is missing.", "records": []}
                 query += " AND school_user_id = %s"
                 values += (school_user_id,)
+            elif table == "announcements" and self.role_id:
+                query += " AND (target_role_id IS NULL OR target_role_id = %s)"
+                values += (self.role_id,)
             query += " ORDER BY " + self._identifier(self._primary_key(columns)) + " DESC LIMIT %s"
             self.cursor.execute(query, values + (int(limit),))
             return {"status": True, "message": "Records loaded.", "records": self.cursor.fetchall()}
@@ -121,7 +124,7 @@ class SchoolModule:
             actor_id = self.school_user.get("school_user_id")
             for actor_field in ("created_by_school_user_id", "recorded_by_school_user_id",
                                 "entered_by_school_user_id", "received_by_school_user_id",
-                                "assigned_by_school_user_id"):
+                                "assigned_by_school_user_id", "graded_by_school_user_id"):
                 if actor_field in available and actor_id and actor_field not in data:
                     data[actor_field] = actor_id
             for name, value in data.items():
