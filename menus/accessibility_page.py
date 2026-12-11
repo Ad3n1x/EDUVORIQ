@@ -126,14 +126,24 @@ class accessibility_page:
             self.translator = translate()
 
             self.language = input(
-                """Choose language
+                """Choose translation language (Argos Translate)
                 (en for english,
                 ar for arabic,
                 es for spanish,
                 it for italian,
                 de for german,
-                fr for french): """
+                fr for french).
+                Yoruba and Hausa are available for voice input only,
+                not text translation: """
             ).strip().casefold() or "en"
+
+            if self.language in ("yo", "ha"):
+                print(
+                    "Yoruba and Hausa voice input can be attempted with Whisper, "
+                    "but Argos Translate does not provide text translation for them. "
+                    "Using English for translated text."
+                )
+                self.language = "en"
 
             response = self.translator.translate(
                 "Do you want it to be read aloud (yes/no): ",
@@ -157,6 +167,12 @@ class accessibility_page:
             print(voice_prompt, end="")
             self.voice_input = input().strip().casefold()
 
+            if self.voice_input in ("yes", "y"):
+                print(
+                    "Voice input uses Whisper language detection. "
+                    "You can try Yoruba or Hausa; recognition accuracy may vary."
+                )
+
             self.accessibility_setup = True
 
         response = self.translator.translate(text, self.language)
@@ -164,7 +180,10 @@ class accessibility_page:
         if response["status"]:
             message = response["trans_text"]
         else:
-            print(f"Translation unavailable: {response['message']}")
+            print(
+                f"Translation unavailable for '{self.language}'. "
+                "Showing the original text instead."
+            )
         print(message)
 
         if self.tts in ("yes", "y"):
