@@ -207,7 +207,7 @@ class accessibility_page:
         from modules.accessibility import speech_to_text
 
         if getattr(self, "stt", None) is None:
-            self.stt = speech_to_text()
+            self.stt = speech_to_text(self.accessibility)
 
         try:
             spoken_text, _detected_language = self.stt.speech_to_text()
@@ -230,7 +230,7 @@ class accessibility_page:
         from modules.accessibility import speech_to_text
 
         if getattr(self, "stt", None) is None:
-            self.stt = speech_to_text()
+            self.stt = speech_to_text(self.accessibility)
 
         try:
             spoken_text, detected_language = self.stt.speech_to_text()
