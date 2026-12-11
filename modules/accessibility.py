@@ -69,13 +69,20 @@ class speech_to_text:
         }
     }
 
-    def __init__(self):
-        print("Loading Whisper model...")
+    def __init__(self, message_handler=None):
+        self.message_handler = message_handler
+        self._message("Loading Whisper model...")
         self.model = whisper.load_model("base")
-        print("Whisper loaded successfully")
+        self._message("Whisper loaded successfully")
+
+    def _message(self, message):
+        if self.message_handler:
+            self.message_handler(message)
+        else:
+            print(message)
 
     def record_audio(self):
-        print("Speak now...")
+        self._message("Speak now...")
 
         audio_chunks = []
         silence_time = 0
@@ -109,7 +116,7 @@ class speech_to_text:
                     silence_time += self.CHUNK_DURATION
 
                     if silence_time >= self.SILENCE_DURATION:
-                        print("Recording stopped.")
+                        self._message("Recording stopped.")
                         break
 
                 elif elapsed_time >= self.START_TIMEOUT:
