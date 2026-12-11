@@ -29,6 +29,20 @@ class ModulePage(accessibility_page):
     def _table_columns(self, table):
         return self.module._columns(table)
 
+    @staticmethod
+    def _normalize_field(name, value):
+        boolean_fields = {
+            "is_current", "is_primary", "is_correct", "is_required",
+            "shuffle_questions", "shuffle_options"
+        }
+        if name in boolean_fields:
+            answer = str(value).strip().casefold()
+            if answer in ("yes", "y", "true", "1"):
+                return "1"
+            if answer in ("no", "n", "false", "0"):
+                return "0"
+        return value
+
     def _create(self, table):
         columns = self._table_columns(table)
         data = {}
@@ -52,13 +66,19 @@ class ModulePage(accessibility_page):
             if column.get("Default") is not None:
                 continue
             required = column.get("Null") == "NO"
+            field_type = column.get("Type", "")
             prompt = f"Enter {name.replace('_', ' ')}"
-            if not required:
+            if field_type:
+                prompt += f" [{field_type}]"
+            if name in {"is_current", "is_primary", "is_correct", "is_required",
+                        "shuffle_questions", "shuffle_options"}:
+                prompt += " (yes/no or 1/0)"
+            elif not required:
                 prompt += " (optional)"
             self._show(prompt + ": ")
             value = self.get_accessible_input()
             if value or required:
-                data[name] = value
+                data[name] = self._normalize_field(name, value)
         response = self.module.create_record(table, data)
         self._show(response["message"])
 
@@ -85,8 +105,12 @@ class ModulePage(accessibility_page):
         if field not in editable:
             self._show("Invalid field.")
             return
-        self._show(f"Enter new value for {field.replace('_', ' ')}: ")
-        value = self.get_accessible_input()
+        field_type = next(
+            (column.get("Type", "") for column in columns if column["Field"] == field),
+            ""
+        )
+        self._show(f"Enter new value for {field.replace('_', ' ')} [{field_type}]: ")
+        value = self._normalize_field(field, self.get_accessible_input())
         response = self.module.update_record(table, record_id, {field: value})
         self._show(response["message"])
 
