@@ -261,7 +261,10 @@ class user_page(User, accessibility_page):
         school_email = self.get_accessible_input()
         self.accessibility("Enter school password: ")
         password = input()
-        response = self.loginSchoolUser(user,school_email,password)
+        response = self.loginSchoolUser(
+            user, school_email, password,
+            self.accessibility, self.get_menu_option
+        )
         if response["status"]:
             self.accessibility(response["message"])
             return response
