@@ -8,4 +8,9 @@ class Communication(SchoolModule):
     MANAGE_PERMISSION = "announcements.manage"
     ADMIN_ONLY = False
     READ_ONLY = False
-    UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {
+        "announcements": "announcements.view", "notifications": "notifications.view"
+    }
+    TABLE_MANAGE_PERMISSIONS = {
+        "announcements": "announcements.manage", "notifications": False
+    }

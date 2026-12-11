@@ -1,6 +1,6 @@
-from menus.module_page import ModulePage
-from modules.class_management import ClassManagement
+from menus.module_page import module_page
+from modules.classmanagement import ClassManagement
 
 
-class ClassManagementPage(ModulePage):
+class ClassManagementPage(module_page):
     MODULE_CLASS = ClassManagement

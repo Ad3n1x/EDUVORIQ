@@ -8,4 +8,5 @@ class Parent(SchoolModule):
     MANAGE_PERMISSION = "parents.manage"
     ADMIN_ONLY = False
     READ_ONLY = False
-    UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {"parents": "parents.view", "student_parents": "parents.view"}
+    TABLE_MANAGE_PERMISSIONS = {"parents": "parents.manage", "student_parents": "parents.manage"}

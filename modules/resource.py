@@ -8,4 +8,5 @@ class Resource(SchoolModule):
     MANAGE_PERMISSION = "lessons.manage"
     ADMIN_ONLY = False
     READ_ONLY = False
-    UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {"lessons": "lessons.view"}
+    TABLE_MANAGE_PERMISSIONS = {"lessons": "lessons.manage"}

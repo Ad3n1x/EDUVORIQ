@@ -76,6 +76,8 @@ class SchoolModule:
             return False
         if manage:
             code = self.TABLE_MANAGE_PERMISSIONS.get(table, self.MANAGE_PERMISSION)
+            if code is False:
+                return False
         else:
             code = self.TABLE_VIEW_PERMISSIONS.get(table, self.VIEW_PERMISSION)
         return self.has_permission(code, manage=manage)

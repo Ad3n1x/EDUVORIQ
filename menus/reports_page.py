@@ -1,6 +1,6 @@
-from menus.module_page import ModulePage
+from menus.module_page import module_page
 from modules.reports import Reports
 
 
-class ReportsPage(ModulePage):
+class ReportsPage(module_page):
     MODULE_CLASS = Reports

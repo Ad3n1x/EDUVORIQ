@@ -1,6 +1,6 @@
-from menus.module_page import ModulePage
+from menus.module_page import module_page
 from modules.academics import Academics
 
 
-class AcademicsPage(ModulePage):
+class AcademicsPage(module_page):
     MODULE_CLASS = Academics

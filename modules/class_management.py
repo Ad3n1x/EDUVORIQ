@@ -8,4 +8,5 @@ class ClassManagement(SchoolModule):
     MANAGE_PERMISSION = "classes.manage"
     ADMIN_ONLY = False
     READ_ONLY = False
-    UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {"classes": "classes.view", "class_subjects": "subjects.view"}
+    TABLE_MANAGE_PERMISSIONS = {"classes": "classes.manage", "class_subjects": "subjects.manage"}

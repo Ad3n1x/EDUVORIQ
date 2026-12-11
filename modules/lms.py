@@ -8,4 +8,11 @@ class Lms(SchoolModule):
     MANAGE_PERMISSION = "courses.manage"
     ADMIN_ONLY = False
     READ_ONLY = False
-    UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {
+        "courses": "courses.view", "lessons": "lessons.view",
+        "assignments": "assignments.view"
+    }
+    TABLE_MANAGE_PERMISSIONS = {
+        "courses": "courses.manage", "lessons": "lessons.manage",
+        "assignments": "assignments.manage"
+    }

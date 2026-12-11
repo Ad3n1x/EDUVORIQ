@@ -8,4 +8,11 @@ class Teacher(SchoolModule):
     MANAGE_PERMISSION = "staff.manage"
     ADMIN_ONLY = False
     READ_ONLY = False
-    UNSUPPORTED_MESSAGE = None
+    TABLE_VIEW_PERMISSIONS = {
+        "staff": "staff.view", "class_subjects": "subjects.view",
+        "course_instructors": "staff.view"
+    }
+    TABLE_MANAGE_PERMISSIONS = {
+        "staff": "staff.manage", "class_subjects": "subjects.manage",
+        "course_instructors": "courses.manage"
+    }

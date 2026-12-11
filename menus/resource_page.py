@@ -1,6 +1,6 @@
-from menus.module_page import ModulePage
+from menus.module_page import module_page
 from modules.resource import Resource
 
 
-class ResourcePage(ModulePage):
+class ResourcePage(module_page):
     MODULE_CLASS = Resource
