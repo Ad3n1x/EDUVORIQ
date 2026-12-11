@@ -416,7 +416,7 @@ class User(School):
                 "status": False,
                 "message": str(e)
             }
-    def loginSchoolUser(self,user,school_email,password):
+    def loginSchoolUser(self,user,school_email,password,accessibility=None,get_menu_option=None):
         try:
             query = "SELECT * FROM schools WHERE email = %s"
             self.mycursor.execute(query, (school_email,))
@@ -468,13 +468,28 @@ class User(School):
 
                 while True:
                     try:
-                        choice = int(input(message + "\nChoose your role: "))
+                        if accessibility and get_menu_option:
+                            accessibility(message)
+                            accessibility("Choose your role: ")
+                            choice = int(get_menu_option())
+                        else:
+                            choice = int(input(message + "\nChoose your role: "))
+
                         if 1 <= choice <= len(roles):
                             selected_role = roles[choice - 1]
                             break
-                        print("Invalid selection. Try again.")
+
+                        error_message = "Invalid selection. Try again."
+                        if accessibility:
+                            accessibility(error_message)
+                        else:
+                            print(error_message)
                     except ValueError:
-                        print("Enter a valid number.")
+                        error_message = "Enter a valid number."
+                        if accessibility:
+                            accessibility(error_message)
+                        else:
+                            print(error_message)
 
             return {
                 "status": True,
