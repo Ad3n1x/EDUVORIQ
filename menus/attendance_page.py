@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.attendance import Attendance
 
 
-class AttendancePage(module_page):
+class AttendancePage(ModulePage):
     MODULE_CLASS = Attendance

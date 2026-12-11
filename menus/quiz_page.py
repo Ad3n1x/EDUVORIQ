@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.quiz import Quiz
 
 
-class QuizPage(module_page):
+class QuizPage(ModulePage):
     MODULE_CLASS = Quiz

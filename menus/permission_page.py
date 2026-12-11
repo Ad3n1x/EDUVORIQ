@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.permission import Permission
 
 
-class PermissionPage(module_page):
+class PermissionPage(ModulePage):
     MODULE_CLASS = Permission

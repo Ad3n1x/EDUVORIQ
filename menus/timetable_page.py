@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.timetable import Timetable
 
 
-class TimetablePage(module_page):
+class TimetablePage(ModulePage):
     MODULE_CLASS = Timetable

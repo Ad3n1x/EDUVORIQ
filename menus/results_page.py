@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.results import Results
 
 
-class ResultsPage(module_page):
+class ResultsPage(ModulePage):
     MODULE_CLASS = Results

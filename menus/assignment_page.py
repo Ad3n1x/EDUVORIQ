@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.assignment import Assignment
 
 
-class AssignmentPage(module_page):
+class AssignmentPage(ModulePage):
     MODULE_CLASS = Assignment

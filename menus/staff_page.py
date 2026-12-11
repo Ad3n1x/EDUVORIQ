@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.staff import Staff
 
 
-class StaffPage(module_page):
+class StaffPage(ModulePage):
     MODULE_CLASS = Staff

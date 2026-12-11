@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.subject import Subject
 
 
-class SubjectPage(module_page):
+class SubjectPage(ModulePage):
     MODULE_CLASS = Subject

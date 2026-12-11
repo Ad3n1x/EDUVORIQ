@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.lms import Lms
 
 
-class LmsPage(module_page):
+class LmsPage(ModulePage):
     MODULE_CLASS = Lms

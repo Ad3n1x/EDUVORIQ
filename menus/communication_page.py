@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.communication import Communication
 
 
-class CommunicationPage(module_page):
+class CommunicationPage(ModulePage):
     MODULE_CLASS = Communication

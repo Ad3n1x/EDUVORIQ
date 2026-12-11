@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.finance import Finance
 
 
-class FinancePage(module_page):
+class FinancePage(ModulePage):
     MODULE_CLASS = Finance

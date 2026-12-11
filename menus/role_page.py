@@ -1,6 +1,6 @@
-from menus.module_page import module_page
+from menus.module_page import ModulePage
 from modules.role import Role
 
 
-class RolePage(module_page):
+class RolePage(ModulePage):
     MODULE_CLASS = Role

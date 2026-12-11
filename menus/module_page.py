@@ -1,7 +1,7 @@
 from menus.accessibility_page import accessibility_page
 
 
-class module_page(accessibility_page):
+class ModulePage(accessibility_page):
     """Shared, school-scoped menu workflow for EDUVORIQ modules."""
 
     MODULE_CLASS = None
