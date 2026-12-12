@@ -19,9 +19,14 @@ class Academics:
             return {"status": False, "message": str(error)}
 
     def viewTerms(self):
-        query = "SELECT t.*, a.session_name FROM terms t JOIN academic_sessions a ON a.school_id = t.school_id AND a.session_id = t.session_id WHERE t.school_id = %s ORDER BY t.term_number"
-        self.mycursor.execute(query, (self.school_id,))
-        return {"status": True, "message": "Terms loaded", "data": self.mycursor.fetchall()}
+        self.mycursor.execute("SELECT * FROM terms WHERE school_id = %s ORDER BY term_number", (self.school_id,))
+        terms = self.mycursor.fetchall()
+        for term in terms:
+            self.mycursor.execute("SELECT * FROM academic_sessions WHERE school_id = %s AND session_id = %s", (self.school_id, term["session_id"]))
+            session = self.mycursor.fetchone()
+            if session:
+                term["session_name"] = session["session_name"]
+        return {"status": True, "message": "Terms loaded", "data": terms}
 
     def addTerm(self, session_id, name, number, start_date, end_date):
         try:
