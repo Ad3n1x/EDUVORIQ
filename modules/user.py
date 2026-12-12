@@ -211,7 +211,7 @@ class User(School):
                 "status" : False,
                 "message" : str(e)
             }
-    def assignUserToRole(self,school_name,school_id,school_user_id,role_name,):
+    def assignUserToRole(self,school_name,school_id,school_user_id,role_name,actor_session=None):
         try:
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
@@ -219,6 +219,12 @@ class User(School):
             school = self.mycursor.fetchone()
             if school is None:
                 return {"status": False, "message": "School not found"}
+            if actor_session is None:
+                return {"status": False, "message": "Only an Administrator or Principal can assign school roles"}
+            if actor_session["school"]["school_id"] != school["school_id"]:
+                return {"status": False, "message": "You cannot manage roles for another school"}
+            if actor_session["active_role"]["role_code"] not in ("admin", "principal"):
+                return {"status": False, "message": "Only an Administrator or Principal can assign school roles"}
             school_id = school["school_id"]
             query = "SELECT * FROM school_users WHERE school_id = %s AND school_user_id = %s"
             values = (school_id,school_user_id)
@@ -270,7 +276,7 @@ class User(School):
                 "message" : str(e)
             }
 
-    def removeUserFromRole(self, school_name, school_user_id, role_code):
+    def removeUserFromRole(self, school_name, school_user_id, role_code, actor_session=None):
         try:
             query = "SELECT * FROM schools WHERE school_name = %s"
             values = (school_name,)
@@ -281,6 +287,12 @@ class User(School):
                     "status" : False,
                     "message" : "School not found"
                 }
+            if actor_session is None:
+                return {"status": False, "message": "Only an Administrator or Principal can remove school roles"}
+            if actor_session["school"]["school_id"] != school["school_id"]:
+                return {"status": False, "message": "You cannot manage roles for another school"}
+            if actor_session["active_role"]["role_code"] not in ("admin", "principal"):
+                return {"status": False, "message": "Only an Administrator or Principal can remove school roles"}
             query = "SELECT * FROM roles WHERE role_code = %s"
             if role_code is None:
                 return {
