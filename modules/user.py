@@ -345,7 +345,7 @@ class User(School):
             values = (school_id,f"ADM/{year}/%")
             self.mycursor.execute(query,values)
             result = self.mycursor.fetchone()
-            if result is None or result.get("total") is None:
+            if result is None or result["total"] is None:
                 return {
                     "status": False,
                     "message": "Could not generate an admission number"
