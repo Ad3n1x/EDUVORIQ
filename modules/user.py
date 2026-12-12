@@ -34,7 +34,9 @@ class User(School):
 
     @staticmethod
     def _verify_user_password(user, password):
-        stored_hash = (user or {}).get("password_hash")
+        stored_hash = None
+        if user:
+            stored_hash = user["password_hash"]
         if isinstance(stored_hash, str):
             stored_hash = stored_hash.encode("utf-8")
         if not isinstance(password, str) or not isinstance(stored_hash, (bytes, bytearray)):
@@ -438,19 +440,21 @@ class User(School):
             school_id = school["school_id"]
             user_id = user["user_id"]
 
-            query = """
-                SELECT su.*, u.password_hash
-                FROM school_users su
-                JOIN users u ON u.user_id = su.user_id
-                WHERE su.school_id = %s AND su.user_id = %s
-            """
+            query = "SELECT * FROM school_users WHERE school_id = %s AND user_id = %s"
             self.mycursor.execute(query, (school_id, user_id))
             school_users = self.mycursor.fetchone()
 
             if school_users is None:
                 return {"status": False, "message": "User not found in this school"}
 
-            stored_hash = school_users.get("password_hash")
+            query = "SELECT * FROM users WHERE user_id = %s"
+            self.mycursor.execute(query, (user_id,))
+            account = self.mycursor.fetchone()
+
+            if account is None:
+                return {"status": False, "message": "User account not found"}
+
+            stored_hash = account["password_hash"]
             if isinstance(stored_hash, str):
                 stored_hash = stored_hash.encode("utf-8")
 
@@ -462,14 +466,17 @@ class User(School):
                 return {"status": False, "message": "Invalid Credentials"}
 
             school_user_id = school_users["school_user_id"]
-            query = """
-                SELECT r.role_id, r.role_name
-                FROM user_roles ur
-                JOIN roles r ON ur.role_id = r.role_id
-                WHERE ur.school_id = %s AND ur.school_user_id = %s
-            """
+            query = "SELECT * FROM user_roles WHERE school_id = %s AND school_user_id = %s"
             self.mycursor.execute(query, (school_id, school_user_id))
-            roles = self.mycursor.fetchall()
+            user_roles = self.mycursor.fetchall()
+
+            roles = []
+            for user_role in user_roles:
+                query = "SELECT * FROM roles WHERE role_id = %s"
+                self.mycursor.execute(query, (user_role["role_id"],))
+                role = self.mycursor.fetchone()
+                if role:
+                    roles.append(role)
 
             if not roles:
                 return {"status": False, "message": "No roles assigned to this school account"}
