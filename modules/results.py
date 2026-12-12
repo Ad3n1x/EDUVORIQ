@@ -22,14 +22,25 @@ class Results:
             return {"status": False, "message": str(error)}
 
     def viewResults(self, assessment_id=None):
-        query = "SELECT r.*, s.first_name, s.last_name, s.admission_number FROM results r JOIN enrollments e ON e.school_id = r.school_id AND e.enrollment_id = r.enrollment_id JOIN students s ON s.school_id = e.school_id AND s.student_id = e.student_id WHERE r.school_id = %s"
+        query = "SELECT * FROM results WHERE school_id = %s"
         values = [self.school_id]
         if assessment_id:
-            query += " AND r.assessment_id = %s"
+            query += " AND assessment_id = %s"
             values.append(assessment_id)
-        query += " ORDER BY s.last_name, s.first_name"
         self.mycursor.execute(query, tuple(values))
-        return {"status": True, "message": "Results loaded", "data": self.mycursor.fetchall()}
+        result_records = self.mycursor.fetchall()
+        for record in result_records:
+            self.mycursor.execute("SELECT * FROM enrollments WHERE school_id = %s AND enrollment_id = %s", (self.school_id, record["enrollment_id"]))
+            enrollment = self.mycursor.fetchone()
+            if enrollment:
+                self.mycursor.execute("SELECT * FROM students WHERE school_id = %s AND student_id = %s", (self.school_id, enrollment["student_id"]))
+                student = self.mycursor.fetchone()
+                if student:
+                    record["first_name"] = student["first_name"]
+                    record["last_name"] = student["last_name"]
+                    record["admission_number"] = student["admission_number"]
+        result_records.sort(key=lambda item: (item["last_name"], item["first_name"]) if "last_name" in item and "first_name" in item else ("", ""))
+        return {"status": True, "message": "Results loaded", "data": result_records}
 
     def enterResult(self, class_id, assessment_id, enrollment_id, marks, grade=None, remarks=None):
         try:
