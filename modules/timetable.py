@@ -1,11 +1,11 @@
-from .school_module import SchoolModule
+from database import connect
 
 
-class Timetable(SchoolModule):
-    MODULE_NAME = "Timetable"
-    TABLES = ()
-    VIEW_PERMISSION = "classes.view"
-    MANAGE_PERMISSION = None
-    ADMIN_ONLY = False
-    READ_ONLY = True
-    UNSUPPORTED_MESSAGE = "Your current hybrid_db schema does not contain a timetable table yet. The page is ready, but timetable records need a schema design before they can be stored."
+class Timetable:
+    def __init__(self, session):
+        self.conn = connect()
+        self.mycursor = self.conn.cursor(dictionary=True)
+        self.school_id = session["school"]["school_id"]
+
+    def viewTimetableSetup(self):
+        return {"status": False, "message": "The current hybrid_db schema does not have a timetable table yet. Timetable records cannot be saved until that table is added."}

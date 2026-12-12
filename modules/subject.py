@@ -1,12 +1,20 @@
-from .school_module import SchoolModule
+from database import connect
 
 
-class Subject(SchoolModule):
-    MODULE_NAME = "Subjects"
-    TABLES = ("subjects", "class_subjects")
-    VIEW_PERMISSION = "subjects.view"
-    MANAGE_PERMISSION = "subjects.manage"
-    ADMIN_ONLY = False
-    READ_ONLY = False
-    TABLE_VIEW_PERMISSIONS = {"subjects": "subjects.view", "class_subjects": "subjects.view"}
-    TABLE_MANAGE_PERMISSIONS = {"subjects": "subjects.manage", "class_subjects": "subjects.manage"}
+class Subject:
+    def __init__(self, session):
+        self.conn = connect()
+        self.mycursor = self.conn.cursor(dictionary=True)
+        self.school_id = session["school"]["school_id"]
+
+    def viewSubjects(self):
+        self.mycursor.execute("SELECT * FROM subjects WHERE school_id = %s ORDER BY subject_name", (self.school_id,))
+        return {"status": True, "message": "Subjects loaded", "data": self.mycursor.fetchall()}
+
+    def addSubject(self, name, code, description=None):
+        try:
+            query = "INSERT INTO subjects (school_id, subject_name, subject_code, description) VALUES (%s, %s, %s, %s)"
+            self.mycursor.execute(query, (self.school_id, name, code, description))
+            return {"status": True, "message": "Subject added successfully"}
+        except Exception as error:
+            return {"status": False, "message": str(error)}

@@ -1,18 +1,20 @@
-from .school_module import SchoolModule
+from database import connect
 
 
-class Teacher(SchoolModule):
-    MODULE_NAME = "Teachers"
-    TABLES = ("staff", "class_subjects", "course_instructors")
-    VIEW_PERMISSION = "staff.view"
-    MANAGE_PERMISSION = "staff.manage"
-    ADMIN_ONLY = False
-    READ_ONLY = False
-    TABLE_VIEW_PERMISSIONS = {
-        "staff": "staff.view", "class_subjects": "subjects.view",
-        "course_instructors": "staff.view"
-    }
-    TABLE_MANAGE_PERMISSIONS = {
-        "staff": "staff.manage", "class_subjects": "subjects.manage",
-        "course_instructors": "courses.manage"
-    }
+class Teacher:
+    def __init__(self, session):
+        self.conn = connect()
+        self.mycursor = self.conn.cursor(dictionary=True)
+        self.school_id = session["school"]["school_id"]
+
+    def viewTeachers(self):
+        self.mycursor.execute("SELECT * FROM staff WHERE school_id = %s AND (designation LIKE %s OR department LIKE %s) ORDER BY last_name", (self.school_id, "%teacher%", "%academic%"))
+        return {"status": True, "message": "Teacher records loaded", "data": self.mycursor.fetchall()}
+
+    def assignTeacherToSubject(self, class_id, subject_id, staff_id):
+        try:
+            query = "INSERT INTO class_subjects (school_id, class_id, subject_id, teacher_staff_id) VALUES (%s, %s, %s, %s) ON DUPLICATE KEY UPDATE teacher_staff_id = VALUES(teacher_staff_id)"
+            self.mycursor.execute(query, (self.school_id, class_id, subject_id, staff_id))
+            return {"status": True, "message": "Teacher assigned successfully"}
+        except Exception as error:
+            return {"status": False, "message": str(error)}
