@@ -16,6 +16,13 @@ class Permission:
         return {"status": True, "message": "Permissions loaded", "data": self.mycursor.fetchall()}
 
     def viewRolePermissions(self, role_id):
-        query = "SELECT p.* FROM role_permissions rp JOIN permissions p ON p.permission_id = rp.permission_id WHERE rp.role_id = %s ORDER BY p.permission_name"
-        self.mycursor.execute(query, (role_id,))
-        return {"status": True, "message": "Role permissions loaded", "data": self.mycursor.fetchall()}
+        self.mycursor.execute("SELECT * FROM role_permissions WHERE role_id = %s", (role_id,))
+        role_permissions = self.mycursor.fetchall()
+        permissions = []
+        for role_permission in role_permissions:
+            self.mycursor.execute("SELECT * FROM permissions WHERE permission_id = %s", (role_permission["permission_id"],))
+            permission = self.mycursor.fetchone()
+            if permission:
+                permissions.append(permission)
+        permissions.sort(key=lambda item: item["permission_name"])
+        return {"status": True, "message": "Role permissions loaded", "data": permissions}
