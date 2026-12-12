@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.reports import Reports
 
 
-class ReportsPage(accessibility_page):
+class reports_page(accessibility_page):
     def __init__(self, session):
         self.reports = Reports(session)
 

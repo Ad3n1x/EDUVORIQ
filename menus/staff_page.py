@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.staff import Staff
 
 
-class StaffPage(accessibility_page):
+class staff_page(accessibility_page):
     def __init__(self, session):
         self.staff = Staff(session)
 

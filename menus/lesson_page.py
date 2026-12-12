@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.lesson import Lesson
 
 
-class LessonPage(accessibility_page):
+class lesson_page(accessibility_page):
     def __init__(self, session):
         self.lesson = Lesson(session)
 

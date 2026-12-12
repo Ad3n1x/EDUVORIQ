@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.parent import Parent
 
 
-class ParentPage(accessibility_page):
+class parent_page(accessibility_page):
     def __init__(self, session):
         self.parent = Parent(session)
 

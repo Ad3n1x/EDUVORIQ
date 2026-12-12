@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.timetable import Timetable
 
 
-class TimetablePage(accessibility_page):
+class timetable_page(accessibility_page):
     def __init__(self, session):
         self.timetable = Timetable(session)
 

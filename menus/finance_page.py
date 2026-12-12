@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.finance import Finance
 
 
-class FinancePage(accessibility_page):
+class finance_page(accessibility_page):
     def __init__(self, session):
         self.finance = Finance(session)
 

@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.subject import Subject
 
 
-class SubjectPage(accessibility_page):
+class subject_page(accessibility_page):
     def __init__(self, session):
         self.subject = Subject(session)
 

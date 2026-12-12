@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.attendance import Attendance
 
 
-class AttendancePage(accessibility_page):
+class attendance_page(accessibility_page):
     def __init__(self, session):
         self.attendance = Attendance(session)
 

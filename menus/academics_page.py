@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.academics import Academics
 
 
-class AcademicsPage(accessibility_page):
+class academics_page(accessibility_page):
     def __init__(self, session):
         self.academics = Academics(session)
 

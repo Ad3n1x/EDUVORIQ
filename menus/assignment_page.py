@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.assignment import Assignment
 
 
-class AssignmentPage(accessibility_page):
+class assignment_page(accessibility_page):
     def __init__(self, session):
         self.assignment = Assignment(session)
 

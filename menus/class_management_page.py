@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.class_management import ClassManagement
 
 
-class ClassManagementPage(accessibility_page):
+class class_management_page(accessibility_page):
     def __init__(self, session):
         self.classes = ClassManagement(session)
 

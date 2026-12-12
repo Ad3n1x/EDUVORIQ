@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.quiz import Quiz
 
 
-class QuizPage(accessibility_page):
+class quiz_page(accessibility_page):
     def __init__(self, session):
         self.quiz = Quiz(session)
 

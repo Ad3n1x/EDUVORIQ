@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.resource import Resource
 
 
-class ResourcePage(accessibility_page):
+class resource_page(accessibility_page):
     def __init__(self, session):
         self.resource = Resource(session)
 

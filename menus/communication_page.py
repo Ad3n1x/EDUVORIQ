@@ -2,7 +2,7 @@ from menus.accessibility_page import accessibility_page
 from modules.communication import Communication
 
 
-class CommunicationPage(accessibility_page):
+class communication_page(accessibility_page):
     def __init__(self, session):
         self.communication = Communication(session)
 
