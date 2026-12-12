@@ -27,11 +27,11 @@ class school_dashboard_page(accessibility_page):
     )
 
     def school_dashboard(self, session):
-        school = session.get("school", {})
-        role = session.get("active_role", {})
+        school = session["school"]
+        role = session["active_role"]
         self.accessibility("\n========== EDUVORIQ SCHOOL WORKSPACE ==========")
-        self.accessibility(f"School: {school.get('school_name', 'Current school')}")
-        self.accessibility(f"Role: {role.get('role_name', 'School user')}")
+        self.accessibility(f"School: {school["school_name"]}")
+        self.accessibility(f"Role: {role["role_name"]}")
         for number, label, _, _ in self.MODULES:
             self.accessibility(f"{number}. {label}")
         self.accessibility("0. Back to account menu")

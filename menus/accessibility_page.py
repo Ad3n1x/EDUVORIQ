@@ -257,9 +257,10 @@ class accessibility_page:
             languages.extend(self.NUMBER_WORDS.keys())
 
             for language in languages:
-                words = self.NUMBER_WORDS.get(language)
-                if words and option in words:
-                    return str(words[option])
+                if language in self.NUMBER_WORDS:
+                    words = self.NUMBER_WORDS[language]
+                    if option in words:
+                        return str(words[option])
 
             return option
 
