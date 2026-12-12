@@ -9,14 +9,25 @@ class Attendance:
         self.school_user_id = session["school_users"]["school_user_id"]
 
     def viewAttendance(self, attendance_date=None):
-        query = "SELECT a.*, s.first_name, s.last_name, s.admission_number FROM attendance a JOIN enrollments e ON e.school_id = a.school_id AND e.enrollment_id = a.enrollment_id JOIN students s ON s.school_id = e.school_id AND s.student_id = e.student_id WHERE a.school_id = %s"
+        query = "SELECT * FROM attendance WHERE school_id = %s"
         values = [self.school_id]
         if attendance_date:
-            query += " AND a.attendance_date = %s"
+            query += " AND attendance_date = %s"
             values.append(attendance_date)
-        query += " ORDER BY a.attendance_date DESC"
+        query += " ORDER BY attendance_date DESC"
         self.mycursor.execute(query, tuple(values))
-        return {"status": True, "message": "Attendance loaded", "data": self.mycursor.fetchall()}
+        attendance_records = self.mycursor.fetchall()
+        for record in attendance_records:
+            self.mycursor.execute("SELECT * FROM enrollments WHERE school_id = %s AND enrollment_id = %s", (self.school_id, record["enrollment_id"]))
+            enrollment = self.mycursor.fetchone()
+            if enrollment:
+                self.mycursor.execute("SELECT * FROM students WHERE school_id = %s AND student_id = %s", (self.school_id, enrollment["student_id"]))
+                student = self.mycursor.fetchone()
+                if student:
+                    record["first_name"] = student["first_name"]
+                    record["last_name"] = student["last_name"]
+                    record["admission_number"] = student["admission_number"]
+        return {"status": True, "message": "Attendance loaded", "data": attendance_records}
 
     def recordAttendance(self, enrollment_id, attendance_date, status, remarks=None):
         try:
