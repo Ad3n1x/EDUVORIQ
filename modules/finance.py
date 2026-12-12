@@ -20,9 +20,14 @@ class Finance:
             return {"status": False, "message": str(error)}
 
     def viewInvoices(self):
-        query = "SELECT fi.*, f.fee_name FROM fee_invoices fi JOIN fees f ON f.school_id = fi.school_id AND f.fee_id = fi.fee_id WHERE fi.school_id = %s ORDER BY fi.issued_at DESC"
-        self.mycursor.execute(query, (self.school_id,))
-        return {"status": True, "message": "Invoices loaded", "data": self.mycursor.fetchall()}
+        self.mycursor.execute("SELECT * FROM fee_invoices WHERE school_id = %s ORDER BY issued_at DESC", (self.school_id,))
+        invoices = self.mycursor.fetchall()
+        for invoice in invoices:
+            self.mycursor.execute("SELECT * FROM fees WHERE school_id = %s AND fee_id = %s", (self.school_id, invoice["fee_id"]))
+            fee = self.mycursor.fetchone()
+            if fee:
+                invoice["fee_name"] = fee["fee_name"]
+        return {"status": True, "message": "Invoices loaded", "data": invoices}
 
     def viewPayments(self):
         self.mycursor.execute("SELECT * FROM payments WHERE school_id = %s ORDER BY payment_date DESC", (self.school_id,))
