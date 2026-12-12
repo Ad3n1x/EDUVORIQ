@@ -7,14 +7,19 @@ class role_page(accessibility_page):
         self.role = Role(session)
 
     def module_page(self, session=None):
+        if not self.role.permission.isSchoolAdmin():
+            self.accessibility("Only an Administrator or Principal can manage roles")
+            return
+
         while True:
             self.accessibility("\n========== ROLE MANAGEMENT ==========\n1. View Roles\n2. Assign Role to School User\n3. Remove Role from School User\n0. Back")
             option = self.get_menu_option()
             if option == "1":
                 result = self.role.viewRoles()
                 self.accessibility(result["message"])
-                for row in result["data"]:
-                    self.accessibility(str(row))
+                if result["status"]:
+                    for row in result["data"]:
+                        self.accessibility(str(row))
             elif option in ("2", "3"):
                 self.accessibility("School User ID: ")
                 school_user_id = self.get_accessible_input()
