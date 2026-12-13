@@ -1,5 +1,6 @@
 from menus.accessibility_page import accessibility_page
 from modules.student import Student
+from modules.permission import Permission
 
 
 class student_page(accessibility_page):
@@ -42,9 +43,13 @@ class student_page(accessibility_page):
                 result = self.student.updateStudentStatus(student_id, status)
                 self.accessibility(result["message"])
             elif option == "4":
-                from menus.progression_page import progression_page
-                page = self.share_accessibility(progression_page(session))
-                page.module_page(session)\n            elif option == "0":
+                permission = Permission(session)
+                if permission.isSchoolAdmin() or permission.hasAnyPermission(["students.manage", "enrollments.manage"]):
+                    from menus.progression_page import progression_page
+                    page = self.share_accessibility(progression_page(session))
+                    page.module_page(session)
+                else:
+                    self.accessibility("You do not have permission to manage student academic progression.")\n            elif option == "0":
                 return
             else:
                 self.accessibility("Invalid option.")
