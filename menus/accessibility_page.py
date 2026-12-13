@@ -223,7 +223,7 @@ class accessibility_page:
             print(self.localized_message(f"Voice input failed: {error}"))
             return input(self.localized_message("Please type your response: ")).strip()
 
-    def get_menu_option(self):
+    def _get_menu_option_value(self):
         if getattr(self, "voice_input", "no") not in ("yes", "y"):
             return input().strip()
 
@@ -267,6 +267,23 @@ class accessibility_page:
         except Exception as error:
             print(self.localized_message(f"Voice input failed: {error}"))
             return input(self.localized_message("Please enter your option using the keyboard: ")).strip()
+
+    def get_menu_option(self):
+        """Read a menu choice, with a global EDUVORIQ AI assistant shortcut."""
+        while True:
+            option = self._get_menu_option_value()
+            if str(option).strip().casefold() not in ("ai", "/ai", "assistant", "chatbot"):
+                return option
+
+            from menus.ai_assistant_page import ai_assistant_page
+
+            assistant = self.share_accessibility(ai_assistant_page())
+            self.accessibility(
+                "Opening EDUVORIQ AI Assistant. Type 0 in the chat to return "
+                "to this menu."
+            )
+            assistant.chat()
+            self.accessibility("Enter your menu option: ")
 
     def share_accessibility(self, page):
         for name in ("translator", "language", "tts", "voice_input", "accessibility_setup", "stt"):
