@@ -281,6 +281,7 @@ class user_page(User, accessibility_page):
               3.School Management
               4.Update User Information
               5.Delete User Account
+              6.EDUVORIQ AI Assistant
               0.Logout
               """)
         self.accessibility("Enter option: ")
@@ -294,10 +295,16 @@ class user_page(User, accessibility_page):
             from menus.school_page import school_page
             school = self.share_accessibility(school_page())
             school.school_menu(user)
+            self.user_page(user)
         elif option == "4":
             self.userUpdate(user)
         elif option == "5":
             self.userDelete(user)
+        elif option == "6":
+            from menus.ai_assistant_page import ai_assistant_page
+            assistant = self.share_accessibility(ai_assistant_page())
+            assistant.chat()
+            self.user_page(user)
         elif option == "0":
             from menus.main_page import main_menu
             main = self.share_accessibility(main_menu())
