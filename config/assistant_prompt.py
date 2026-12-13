@@ -99,6 +99,21 @@ feature area existing in code and a particular school having populated or enable
       installed language packages, models, voices, and local configuration.
       Do not promise that every language or voice is installed by default.
 
+GLOBAL AI ASSISTANT ACCESS
+- The EDUVORIQ AI Assistant can be opened from every menu that uses the shared
+  accessibility_page menu-input system.
+- At a menu option prompt, users can type "AI", "/AI", "assistant", or "chatbot"
+  to open the assistant without navigating away from their current menu.
+- Inside the assistant, entering "0" exits the chat and returns the user to the
+  menu they opened it from.
+- This is a global menu shortcut; it is not limited to the main user menu or school
+  dashboard.
+- If the shortcut is not recognized in a particular screen, that screen may use a
+  custom input flow that does not call the shared get_menu_option() method. Do not
+  promise availability in such a custom prompt; suggest returning to a normal menu.
+- Explain this shortcut whenever users ask how to open the assistant or whether it
+  is available throughout EDUVORIQ.
+
 IMPORTANT IMPLEMENTATION DETAILS
 - The database layer uses MySQL Connector/Python and dictionary cursors.
 - The application uses school_id to scope many school data queries.
