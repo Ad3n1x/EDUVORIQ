@@ -49,7 +49,8 @@ class student_page(accessibility_page):
                     page = self.share_accessibility(progression_page(session))
                     page.module_page(session)
                 else:
-                    self.accessibility("You do not have permission to manage student academic progression.")\n            elif option == "0":
+                    self.accessibility("You do not have permission to manage student academic progression.")
+            elif option == "0":
                 return
             else:
                 self.accessibility("Invalid option.")
