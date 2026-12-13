@@ -41,7 +41,7 @@ class student_page(accessibility_page):
                 status = self.get_accessible_input().lower()
                 result = self.student.updateStudentStatus(student_id, status)
                 self.accessibility(result["message"])
-            elif option == "0":
+            elif option == "4":\n                from menus.progression_page import progression_page\n                page = self.share_accessibility(progression_page(session))\n                page.module_page(session)\n            elif option == "0":
                 return
             else:
                 self.accessibility("Invalid option.")
