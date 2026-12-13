@@ -8,7 +8,7 @@ class student_page(accessibility_page):
 
     def module_page(self, session=None):
         while True:
-            self.accessibility("\n========== STUDENTS ==========\n1. View Students\n2. Add Student Record\n3. Update Student Status\n0. Back")
+            self.accessibility("\n========== STUDENTS ==========\n1. View Students\n2. Add Student Record\n3. Update Student Status\n4. Student Academic Progression\n0. Back")
             option = self.get_menu_option()
             if option == "1":
                 result = self.student.viewStudents()
