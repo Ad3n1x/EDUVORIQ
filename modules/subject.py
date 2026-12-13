@@ -1,9 +1,9 @@
 from database import connect
-
+conn = connect()
 
 class Subject:
     def __init__(self, session):
-        self.conn = connect()
+        self.conn = conn
         self.mycursor = self.conn.cursor(dictionary=True)
         self.school_id = session["school"]["school_id"]
 
