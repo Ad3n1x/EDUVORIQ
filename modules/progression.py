@@ -216,6 +216,8 @@ class Progression:
             self._validateDestination(target_class_id, target_session_id)
             if int(source_session_id) == int(target_session_id):
                 raise ValueError("Choose a different academic session for promotion.")
+            if int(source_class_id) == int(target_class_id):
+                raise ValueError("Bulk promotion must move students to a different class.")
 
             self.mycursor.execute(
                 """
