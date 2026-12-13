@@ -140,6 +140,13 @@ class Progression:
             raise ValueError("A student cannot have two enrollments in the same academic session.")
 
         self.mycursor.execute(
+            "SELECT enrollment_id FROM enrollments WHERE school_id = %s AND student_id = %s AND status = 'active' AND enrollment_id != %s FOR UPDATE",
+            (self.school_id, enrollment["student_id"], enrollment["enrollment_id"])
+        )
+        if self.mycursor.fetchone():
+            raise ValueError("This student has another active enrollment. Resolve it before progressing this student.")
+
+        self.mycursor.execute(
             "UPDATE enrollments SET status = 'completed' WHERE school_id = %s AND enrollment_id = %s AND status = 'active'",
             (self.school_id, enrollment["enrollment_id"])
         )
@@ -248,12 +255,16 @@ class Progression:
                 """
                 SELECT e.enrollment_id, e.enrollment_date, e.status,
                        c.class_name, c.class_code, a.session_name,
-                       a.start_date, a.end_date
+                       a.start_date, a.end_date, al.action AS progression_action,
+                       al.description AS progression_note
                 FROM enrollments e
                 INNER JOIN classes c
                     ON c.school_id = e.school_id AND c.class_id = e.class_id
                 INNER JOIN academic_sessions a
                     ON a.school_id = e.school_id AND a.session_id = e.session_id
+                LEFT JOIN audit_logs al
+                    ON al.school_id = e.school_id AND al.record_id = e.enrollment_id
+                    AND al.module = 'student_progression'
                 WHERE e.school_id = %s AND e.student_id = %s
                 ORDER BY a.start_date, e.enrollment_date, e.enrollment_id
                 """,
@@ -273,7 +284,7 @@ class Progression:
                 SELECT s.admission_number, s.first_name, s.last_name,
                        a.session_name, c.class_name, sub.subject_name,
                        ass.title AS assessment, ass.assessment_type,
-                       ass.term_id, r.marks_obtained, ass.total_marks,
+                       t.term_name, r.marks_obtained, ass.total_marks,
                        r.grade, r.remarks, r.entered_at
                 FROM students s
                 INNER JOIN enrollments e
@@ -288,6 +299,9 @@ class Progression:
                     ON ass.school_id = r.school_id AND ass.assessment_id = r.assessment_id
                 INNER JOIN subjects sub
                     ON sub.school_id = ass.school_id AND sub.subject_id = ass.subject_id
+                INNER JOIN terms t
+                    ON t.school_id = ass.school_id AND t.session_id = ass.session_id
+                    AND t.term_id = ass.term_id
                 WHERE s.school_id = %s AND s.student_id = %s
                 ORDER BY a.start_date, ass.term_id, sub.subject_name, ass.assessment_date
                 """,
